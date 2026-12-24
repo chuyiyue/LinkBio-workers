@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Database,
   ExternalLink,
+  FolderKanban,
   LayoutDashboard,
   Link2,
   LogOut,
@@ -13,6 +14,7 @@ import {
   Monitor,
   Moon,
   Palette,
+  SlidersHorizontal,
   Sun,
   User,
   X,
@@ -44,6 +46,8 @@ export type AdminShellLabels = {
   profile: string;
   links: string;
   theme: string;
+  projects: string;
+  advanced: string;
   data: string;
   publicSite: string;
   logout: string;
@@ -66,7 +70,9 @@ const NAV = [
   { href: "/admin", key: "overview" as const, icon: LayoutDashboard, match: (p: string) => p === "/admin" },
   { href: "/admin/profile", key: "profile" as const, icon: User, match: (p: string) => p.startsWith("/admin/profile") },
   { href: "/admin/links", key: "links" as const, icon: Link2, match: (p: string) => p.startsWith("/admin/links") },
+  { href: "/admin/projects", key: "projects" as const, icon: FolderKanban, match: (p: string) => p.startsWith("/admin/projects") },
   { href: "/admin/theme", key: "theme" as const, icon: Palette, match: (p: string) => p.startsWith("/admin/theme") },
+  { href: "/admin/advanced", key: "advanced" as const, icon: SlidersHorizontal, match: (p: string) => p.startsWith("/admin/advanced") },
   { href: "/admin/data", key: "data" as const, icon: Database, match: (p: string) => p.startsWith("/admin/data") },
 ];
 

@@ -3,6 +3,7 @@ import { updateLinkAction } from "../../actions";
 import { AdminPageHeader, AdminSection } from "@/components/admin/app-shell";
 import { Flash } from "@/components/admin/flash";
 import { LinkFields } from "@/components/admin/link-form";
+import { featureOn } from "@/lib/features";
 import { isAdminSession } from "@/lib/auth";
 import { getAdminUi } from "@/lib/admin-ui";
 import { getCsrfToken } from "@/lib/csrf";
@@ -19,7 +20,7 @@ export default async function EditLinkPage({
 }) {
   if (!(await isAdminSession())) redirect("/admin/login");
   const { id } = await params;
-  const { store, t } = await getAdminUi();
+  const { store, settings, t } = await getAdminUi();
   const links = await store.getLinks();
   const item = links.find((l) => l.id === id);
   if (!item) notFound();
@@ -32,7 +33,13 @@ export default async function EditLinkPage({
       <Flash message={flash} />
       <AdminSection>
         <form action={updateLinkAction}>
-          <LinkFields csrf={csrf} t={t} item={item} submitLabel={t("admin.links.saveEdit")} />
+          <LinkFields
+            csrf={csrf}
+            t={t}
+            item={item}
+            submitLabel={t("admin.links.saveEdit")}
+            showSocial={featureOn(settings, "social")}
+          />
         </form>
       </AdminSection>
     </>

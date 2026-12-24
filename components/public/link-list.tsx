@@ -17,6 +17,7 @@ export function LinkList({
     .sort((a, b) => a.order - b.order);
 
   if (!enabled.length) {
+    if (!emptyLabel) return null;
     return <p className="text-sm text-muted-foreground">{emptyLabel}</p>;
   }
 

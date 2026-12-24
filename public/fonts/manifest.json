@@ -1,0 +1,1260 @@
+{
+  "sliceSize": 100,
+  "hanCharacters": 3500,
+  "hanSlices": 35,
+  "fileCount": 152,
+  "totalBytes": 4512192,
+  "cssBytes": 148785,
+  "typicalSample": "LinkBio Projects GitHub 做独立产品与开源工具。这里记录正在维护的项目、网站和源码。当前重点是个人主页、数据备份，以及一套可切换的主题。已弃用的仓库会标出来。欢迎通过网站或 GitHub 了解更多。",
+  "typicalSansFiles": [
+    "lb-sans-400-latin.woff2",
+    "lb-sans-400-punct.woff2",
+    "lb-sans-400-000.woff2",
+    "lb-sans-400-001.woff2",
+    "lb-sans-400-002.woff2",
+    "lb-sans-400-003.woff2",
+    "lb-sans-400-004.woff2",
+    "lb-sans-400-005.woff2",
+    "lb-sans-400-006.woff2",
+    "lb-sans-400-007.woff2",
+    "lb-sans-400-008.woff2",
+    "lb-sans-400-010.woff2",
+    "lb-sans-400-012.woff2",
+    "lb-sans-400-015.woff2",
+    "lb-sans-700-latin.woff2",
+    "lb-sans-700-punct.woff2",
+    "lb-sans-700-000.woff2",
+    "lb-sans-700-001.woff2",
+    "lb-sans-700-002.woff2",
+    "lb-sans-700-003.woff2",
+    "lb-sans-700-004.woff2",
+    "lb-sans-700-005.woff2",
+    "lb-sans-700-006.woff2",
+    "lb-sans-700-007.woff2",
+    "lb-sans-700-008.woff2",
+    "lb-sans-700-010.woff2",
+    "lb-sans-700-012.woff2",
+    "lb-sans-700-015.woff2"
+  ],
+  "typicalSansBytes": 602692,
+  "typicalSerifBytes": 870196,
+  "mapleRegularBytes": 35808,
+  "files": [
+    {
+      "file": "maple-400.woff2",
+      "bytes": 35808,
+      "glyphs": 587,
+      "weight": 400,
+      "style": "normal",
+      "family": "Maple Mono"
+    },
+    {
+      "file": "maple-700.woff2",
+      "bytes": 37264,
+      "glyphs": 587,
+      "weight": 700,
+      "style": "normal",
+      "family": "Maple Mono"
+    },
+    {
+      "file": "maple-400-italic.woff2",
+      "bytes": 40752,
+      "glyphs": 588,
+      "weight": 400,
+      "style": "italic",
+      "family": "Maple Mono"
+    },
+    {
+      "file": "maple-700-italic.woff2",
+      "bytes": 41916,
+      "glyphs": 588,
+      "weight": 700,
+      "style": "italic",
+      "family": "Maple Mono"
+    },
+    {
+      "file": "lb-sans-400-latin.woff2",
+      "bytes": 29936,
+      "glyphs": 449,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-punct.woff2",
+      "bytes": 22144,
+      "glyphs": 288,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-000.woff2",
+      "bytes": 15864,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-001.woff2",
+      "bytes": 18300,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-002.woff2",
+      "bytes": 19352,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-003.woff2",
+      "bytes": 19280,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-004.woff2",
+      "bytes": 20632,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-005.woff2",
+      "bytes": 19700,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-006.woff2",
+      "bytes": 21420,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-007.woff2",
+      "bytes": 21168,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-008.woff2",
+      "bytes": 21480,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-009.woff2",
+      "bytes": 21292,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-010.woff2",
+      "bytes": 22856,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-011.woff2",
+      "bytes": 24056,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-012.woff2",
+      "bytes": 23756,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-013.woff2",
+      "bytes": 24692,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-014.woff2",
+      "bytes": 25532,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-015.woff2",
+      "bytes": 23988,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-016.woff2",
+      "bytes": 24004,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-017.woff2",
+      "bytes": 24524,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-018.woff2",
+      "bytes": 25340,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-019.woff2",
+      "bytes": 24548,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-020.woff2",
+      "bytes": 24840,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-021.woff2",
+      "bytes": 24776,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-022.woff2",
+      "bytes": 24624,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-023.woff2",
+      "bytes": 26256,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-024.woff2",
+      "bytes": 24588,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-025.woff2",
+      "bytes": 26224,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-026.woff2",
+      "bytes": 26256,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-027.woff2",
+      "bytes": 27140,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-028.woff2",
+      "bytes": 25376,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-029.woff2",
+      "bytes": 25244,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-030.woff2",
+      "bytes": 27112,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-031.woff2",
+      "bytes": 25084,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-032.woff2",
+      "bytes": 26416,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-033.woff2",
+      "bytes": 25692,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-400-034.woff2",
+      "bytes": 26444,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-latin.woff2",
+      "bytes": 30208,
+      "glyphs": 449,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-punct.woff2",
+      "bytes": 22304,
+      "glyphs": 288,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-000.woff2",
+      "bytes": 16200,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-001.woff2",
+      "bytes": 18532,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-002.woff2",
+      "bytes": 19516,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-003.woff2",
+      "bytes": 19708,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-004.woff2",
+      "bytes": 20868,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-005.woff2",
+      "bytes": 19908,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-006.woff2",
+      "bytes": 21668,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-007.woff2",
+      "bytes": 21348,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-008.woff2",
+      "bytes": 21636,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-009.woff2",
+      "bytes": 21464,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-010.woff2",
+      "bytes": 22984,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-011.woff2",
+      "bytes": 24120,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-012.woff2",
+      "bytes": 23900,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-013.woff2",
+      "bytes": 25076,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-014.woff2",
+      "bytes": 25728,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-015.woff2",
+      "bytes": 24036,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-016.woff2",
+      "bytes": 24180,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-017.woff2",
+      "bytes": 24768,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-018.woff2",
+      "bytes": 25840,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-019.woff2",
+      "bytes": 24852,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-020.woff2",
+      "bytes": 25012,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-021.woff2",
+      "bytes": 25336,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-022.woff2",
+      "bytes": 24728,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-023.woff2",
+      "bytes": 26420,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-024.woff2",
+      "bytes": 24708,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-025.woff2",
+      "bytes": 26388,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-026.woff2",
+      "bytes": 26484,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-027.woff2",
+      "bytes": 27688,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-028.woff2",
+      "bytes": 25596,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-029.woff2",
+      "bytes": 25664,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-030.woff2",
+      "bytes": 27704,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-031.woff2",
+      "bytes": 25408,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-032.woff2",
+      "bytes": 26864,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-033.woff2",
+      "bytes": 25920,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-sans-700-034.woff2",
+      "bytes": 26936,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Sans"
+    },
+    {
+      "file": "lb-serif-400-latin.woff2",
+      "bytes": 38132,
+      "glyphs": 449,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-punct.woff2",
+      "bytes": 33740,
+      "glyphs": 288,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-000.woff2",
+      "bytes": 22760,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-001.woff2",
+      "bytes": 26212,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-002.woff2",
+      "bytes": 27484,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-003.woff2",
+      "bytes": 28516,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-004.woff2",
+      "bytes": 29504,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-005.woff2",
+      "bytes": 29316,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-006.woff2",
+      "bytes": 31140,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-007.woff2",
+      "bytes": 31152,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-008.woff2",
+      "bytes": 31836,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-009.woff2",
+      "bytes": 30968,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-010.woff2",
+      "bytes": 33824,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-011.woff2",
+      "bytes": 34260,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-012.woff2",
+      "bytes": 34580,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-013.woff2",
+      "bytes": 36440,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-014.woff2",
+      "bytes": 36716,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-015.woff2",
+      "bytes": 34564,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-016.woff2",
+      "bytes": 34984,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-017.woff2",
+      "bytes": 36432,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-018.woff2",
+      "bytes": 36420,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-019.woff2",
+      "bytes": 35248,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-020.woff2",
+      "bytes": 36388,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-021.woff2",
+      "bytes": 36472,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-022.woff2",
+      "bytes": 35444,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-023.woff2",
+      "bytes": 38012,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-024.woff2",
+      "bytes": 35956,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-025.woff2",
+      "bytes": 38876,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-026.woff2",
+      "bytes": 38720,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-027.woff2",
+      "bytes": 40428,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-028.woff2",
+      "bytes": 37392,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-029.woff2",
+      "bytes": 37696,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-030.woff2",
+      "bytes": 40684,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-031.woff2",
+      "bytes": 38136,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-032.woff2",
+      "bytes": 39120,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-033.woff2",
+      "bytes": 38324,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-400-034.woff2",
+      "bytes": 38380,
+      "glyphs": 100,
+      "weight": 400,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-latin.woff2",
+      "bytes": 39036,
+      "glyphs": 449,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-punct.woff2",
+      "bytes": 34000,
+      "glyphs": 288,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-000.woff2",
+      "bytes": 22660,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-001.woff2",
+      "bytes": 26268,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-002.woff2",
+      "bytes": 28232,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-003.woff2",
+      "bytes": 28996,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-004.woff2",
+      "bytes": 29708,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-005.woff2",
+      "bytes": 29172,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-006.woff2",
+      "bytes": 31632,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-007.woff2",
+      "bytes": 31864,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-008.woff2",
+      "bytes": 31960,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-009.woff2",
+      "bytes": 31144,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-010.woff2",
+      "bytes": 34000,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-011.woff2",
+      "bytes": 34908,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-012.woff2",
+      "bytes": 34796,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-013.woff2",
+      "bytes": 37172,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-014.woff2",
+      "bytes": 37484,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-015.woff2",
+      "bytes": 35112,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-016.woff2",
+      "bytes": 35256,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-017.woff2",
+      "bytes": 36728,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-018.woff2",
+      "bytes": 37328,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-019.woff2",
+      "bytes": 36044,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-020.woff2",
+      "bytes": 37108,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-021.woff2",
+      "bytes": 36824,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-022.woff2",
+      "bytes": 35796,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-023.woff2",
+      "bytes": 38720,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-024.woff2",
+      "bytes": 36932,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-025.woff2",
+      "bytes": 40056,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-026.woff2",
+      "bytes": 39300,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-027.woff2",
+      "bytes": 40792,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-028.woff2",
+      "bytes": 38104,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-029.woff2",
+      "bytes": 38328,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-030.woff2",
+      "bytes": 41564,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-031.woff2",
+      "bytes": 38460,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-032.woff2",
+      "bytes": 39488,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-033.woff2",
+      "bytes": 38584,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    },
+    {
+      "file": "lb-serif-700-034.woff2",
+      "bytes": 39004,
+      "glyphs": 100,
+      "weight": 700,
+      "style": "normal",
+      "family": "LB Serif"
+    }
+  ]
+}

@@ -10,8 +10,12 @@ declare module "lucide-react" {
   export const ChevronUp: Icon;
   export const AlertCircle: Icon;
   export const CheckCircle2: Icon;
+  export const FolderKanban: Icon;
+  export const Info: Icon;
   export const LayoutDashboard: Icon;
   export const Link2: Icon;
+  export const SlidersHorizontal: Icon;
+  export const Star: Icon;
   export const User: Icon;
   export const Palette: Icon;
   export const Database: Icon;

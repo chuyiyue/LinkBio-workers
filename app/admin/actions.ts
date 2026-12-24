@@ -82,6 +82,7 @@ async function flashRedirect(path: string, message: string): Promise<never> {
 
 function revalidatePublic() {
   revalidatePath("/");
+  revalidatePath("/projects");
 }
 
 export async function loginAction(formData: FormData) {
@@ -154,14 +155,28 @@ export async function saveProfileAction(formData: FormData) {
   await requireWrite(formData, "/admin/profile");
   const t = await tSite();
   const store = await getStore();
+  const current = await store.getProfile();
   await store.setProfile(
     sanitizeProfile({
+      ...current,
       name: String(formData.get("name") || ""),
       username: String(formData.get("username") || ""),
       bio: String(formData.get("bio") || ""),
       avatar: String(formData.get("avatar") || ""),
       location: String(formData.get("location") || ""),
       email: String(formData.get("email") || ""),
+      bioLong:
+        formData.get("longBioPresent") === "1"
+          ? String(formData.get("bioLong") || "")
+          : current.bioLong,
+      bioLongZh:
+        formData.get("bilingualPresent") === "1"
+          ? String(formData.get("bioLongZh") || "")
+          : current.bioLongZh,
+      bioLongEn:
+        formData.get("bilingualPresent") === "1"
+          ? String(formData.get("bioLongEn") || "")
+          : current.bioLongEn,
     }),
   );
   revalidatePublic();
@@ -174,7 +189,9 @@ export async function saveSettingsAction(formData: FormData) {
   const t = await tSite();
   const store = await getStore();
   const env = await getEnv();
+  const current = await store.getSettings();
   const next = sanitizeSettings({
+    ...current,
     theme: resolveThemeId(String(formData.get("theme") || ""), env.DEFAULT_THEME),
     accentColor: String(formData.get("accentColor") || ""),
     background: String(formData.get("background") || ""),
@@ -207,6 +224,7 @@ export async function addLinkAction(formData: FormData) {
       icon: String(formData.get("icon") || "link"),
       order: maxOrder + 1,
       enabled: formData.get("enabled") === "1",
+      social: formData.get("socialPresent") === "1" && formData.get("social") === "1",
     },
     maxOrder + 1,
   );
@@ -243,6 +261,8 @@ export async function updateLinkAction(formData: FormData) {
       icon: String(formData.get("icon") || prev.icon || "link"),
       order: prev.order,
       enabled: formData.get("enabled") === "1",
+      social:
+        formData.get("socialPresent") === "1" ? formData.get("social") === "1" : prev.social,
     },
     prev.order,
   );
@@ -324,6 +344,7 @@ export async function importDataAction(formData: FormData) {
       settings: data.settings as never,
       analytics: data.analytics as never,
       backup: data.backup as never,
+      projects: data.projects as never,
     });
     revalidatePublic();
     await scheduleBackup(store);
@@ -402,6 +423,245 @@ export async function restoreGistAction(formData: FormData) {
     "/admin/data",
     flashErr(translateBackupError(t, result.error) || t("admin.backup.restoreFail")),
   );
+}
+
+export async function saveAdvancedAction(formData: FormData) {
+  await requireWrite(formData, "/admin/advanced");
+  const t = await tSite();
+  const store = await getStore();
+  const current = await store.getSettings();
+  const features = { ...current.features };
+  if (formData.get("featuresPresent") === "1") {
+    features.nav = formData.get("featureNav") === "1";
+    features.projects = formData.get("featureProjects") === "1";
+    features.longBio = formData.get("featureLongBio") === "1";
+    features.social = formData.get("featureSocial") === "1";
+    features.bilingual = formData.get("featureBilingual") === "1";
+    features.font = formData.get("featureFont") === "1";
+  }
+  const font =
+    formData.get("fontPresent") === "1" ? String(formData.get("font") || "") : current.font;
+  await store.setSettings(
+    sanitizeSettings({
+      ...current,
+      advancedMode: formData.get("advancedMode") === "1",
+      features,
+      font: font as never,
+    }),
+  );
+  revalidatePublic();
+  await scheduleBackup(store);
+  await flashRedirect("/admin/advanced", flashOk(t("admin.advanced.saved")));
+}
+
+function bilingualPatch(formData: FormData, currentZh: string, currentEn: string) {
+  if (formData.get("bilingualPresent") !== "1") {
+    return { zh: currentZh, en: currentEn };
+  }
+  return {
+    zh: String(formData.get("textZh") || ""),
+    en: String(formData.get("textEn") || ""),
+  };
+}
+
+export async function saveCategoryAction(formData: FormData) {
+  const id = String(formData.get("id") || "").trim();
+  const failPath = id ? `/admin/projects/categories/${encodeURIComponent(id)}` : "/admin/projects/categories/new";
+  await requireWrite(formData, failPath);
+  const t = await tSite();
+  const store = await getStore();
+  const doc = await store.getProjects();
+  const name = String(formData.get("name") || "");
+  if (!name.trim()) {
+    await flashRedirect(failPath, flashErr(t("admin.projects.nameRequired")));
+  }
+  if (!id) {
+    const order = doc.categories.reduce((max, cat) => Math.max(max, cat.order), -1) + 1;
+    doc.categories.push({
+      id: crypto.randomUUID(),
+      name,
+      nameZh: formData.get("bilingualPresent") === "1" ? String(formData.get("textZh") || "") : "",
+      nameEn: formData.get("bilingualPresent") === "1" ? String(formData.get("textEn") || "") : "",
+      order,
+    });
+  } else {
+    const idx = doc.categories.findIndex((cat) => cat.id === id);
+    if (idx < 0) await flashRedirect("/admin/projects", flashErr(t("admin.projects.categoryNotFound")));
+    const prev = doc.categories[idx]!;
+    const extra = bilingualPatch(formData, prev.nameZh, prev.nameEn);
+    doc.categories[idx] = { ...prev, name, nameZh: extra.zh, nameEn: extra.en };
+  }
+  await store.setProjects(doc);
+  revalidatePublic();
+  await scheduleBackup(store);
+  await flashRedirect(
+    "/admin/projects",
+    flashOk(id ? t("admin.projects.categorySaved") : t("admin.projects.categoryAdded")),
+  );
+}
+
+export async function deleteCategoryAction(formData: FormData) {
+  await requireWrite(formData, "/admin/projects");
+  const t = await tSite();
+  const id = String(formData.get("id") || "");
+  const store = await getStore();
+  const doc = await store.getProjects();
+  const categories = doc.categories
+    .filter((cat) => cat.id !== id)
+    .map((cat, index) => ({ ...cat, order: index }));
+  const items = doc.items.filter((item) => item.categoryId !== id);
+  await store.setProjects({ categories, items });
+  revalidatePublic();
+  await scheduleBackup(store);
+  await flashRedirect("/admin/projects", flashOk(t("admin.projects.categoryDeleted")));
+}
+
+export async function reorderCategoryAction(formData: FormData) {
+  await requireWrite(formData, "/admin/projects");
+  const t = await tSite();
+  const id = String(formData.get("id") || "");
+  const dir = Number(formData.get("dir") || 0);
+  const store = await getStore();
+  const doc = await store.getProjects();
+  const categories = [...doc.categories].sort((a, b) => a.order - b.order);
+  const idx = categories.findIndex((cat) => cat.id === id);
+  const swap = idx + dir;
+  if (idx < 0 || swap < 0 || swap >= categories.length) redirect("/admin/projects");
+  const tmp = categories[idx]!;
+  categories[idx] = categories[swap]!;
+  categories[swap] = tmp;
+  await store.setProjects({
+    ...doc,
+    categories: categories.map((cat, index) => ({ ...cat, order: index })),
+  });
+  revalidatePublic();
+  await scheduleBackup(store);
+  await flashRedirect("/admin/projects", flashOk(t("admin.projects.reordered")));
+}
+
+export async function saveProjectAction(formData: FormData) {
+  const id = String(formData.get("id") || "").trim();
+  const failPath = id ? `/admin/projects/${encodeURIComponent(id)}` : "/admin/projects/new";
+  await requireWrite(formData, failPath);
+  const t = await tSite();
+  const store = await getStore();
+  const doc = await store.getProjects();
+  if (!doc.categories.length) {
+    await flashRedirect("/admin/projects", flashErr(t("admin.projects.needCategory")));
+  }
+  const categoryId = String(formData.get("categoryId") || "");
+  if (!doc.categories.some((cat) => cat.id === categoryId)) {
+    await flashRedirect(failPath, flashErr(t("admin.projects.categoryNotFound")));
+  }
+  const name = String(formData.get("name") || "");
+  if (!name.trim()) {
+    await flashRedirect(failPath, flashErr(t("admin.projects.nameRequired")));
+  }
+  if (!id) {
+    const siblings = doc.items.filter((item) => item.categoryId === categoryId);
+    const order = siblings.reduce((max, item) => Math.max(max, item.order), -1) + 1;
+    doc.items.push({
+      id: crypto.randomUUID(),
+      categoryId,
+      name,
+      nameZh: formData.get("bilingualPresent") === "1" ? String(formData.get("nameZh") || "") : "",
+      nameEn: formData.get("bilingualPresent") === "1" ? String(formData.get("nameEn") || "") : "",
+      summary: String(formData.get("summary") || ""),
+      summaryZh: formData.get("bilingualPresent") === "1" ? String(formData.get("summaryZh") || "") : "",
+      summaryEn: formData.get("bilingualPresent") === "1" ? String(formData.get("summaryEn") || "") : "",
+      logo: String(formData.get("logo") || ""),
+      website: String(formData.get("website") || ""),
+      github: String(formData.get("github") || ""),
+      enabled: formData.get("enabled") === "1",
+      order,
+    });
+  } else {
+    const idx = doc.items.findIndex((item) => item.id === id);
+    if (idx < 0) await flashRedirect("/admin/projects", flashErr(t("admin.projects.notFound")));
+    const prev = doc.items[idx]!;
+    const keepLang = formData.get("bilingualPresent") !== "1";
+    doc.items[idx] = {
+      ...prev,
+      categoryId,
+      name,
+      nameZh: keepLang ? prev.nameZh : String(formData.get("nameZh") || ""),
+      nameEn: keepLang ? prev.nameEn : String(formData.get("nameEn") || ""),
+      summary: String(formData.get("summary") || ""),
+      summaryZh: keepLang ? prev.summaryZh : String(formData.get("summaryZh") || ""),
+      summaryEn: keepLang ? prev.summaryEn : String(formData.get("summaryEn") || ""),
+      logo: String(formData.get("logo") || ""),
+      website: String(formData.get("website") || ""),
+      github: String(formData.get("github") || ""),
+      enabled: formData.get("enabled") === "1",
+      order: prev.categoryId === categoryId ? prev.order : doc.items.filter((item) => item.categoryId === categoryId).reduce((max, item) => Math.max(max, item.order), -1) + 1,
+    };
+  }
+  await store.setProjects(doc);
+  revalidatePublic();
+  await scheduleBackup(store);
+  await flashRedirect("/admin/projects", flashOk(id ? t("admin.projects.saved") : t("admin.projects.added")));
+}
+
+export async function deleteProjectAction(formData: FormData) {
+  await requireWrite(formData, "/admin/projects");
+  const t = await tSite();
+  const id = String(formData.get("id") || "");
+  const store = await getStore();
+  const doc = await store.getProjects();
+  await store.setProjects({
+    ...doc,
+    items: doc.items.filter((item) => item.id !== id),
+  });
+  revalidatePublic();
+  await scheduleBackup(store);
+  await flashRedirect("/admin/projects", flashOk(t("admin.projects.deleted")));
+}
+
+export async function toggleProjectAction(formData: FormData) {
+  await requireWrite(formData, "/admin/projects");
+  const t = await tSite();
+  const id = String(formData.get("id") || "");
+  const store = await getStore();
+  const doc = await store.getProjects();
+  await store.setProjects({
+    ...doc,
+    items: doc.items.map((item) => (item.id === id ? { ...item, enabled: !item.enabled } : item)),
+  });
+  revalidatePublic();
+  await scheduleBackup(store);
+  await flashRedirect("/admin/projects", flashOk(t("admin.projects.updated")));
+}
+
+export async function reorderProjectAction(formData: FormData) {
+  await requireWrite(formData, "/admin/projects");
+  const t = await tSite();
+  const id = String(formData.get("id") || "");
+  const dir = Number(formData.get("dir") || 0);
+  const store = await getStore();
+  const doc = await store.getProjects();
+  const current = doc.items.find((item) => item.id === id);
+  if (!current) redirect("/admin/projects");
+  const siblings = doc.items
+    .filter((item) => item.categoryId === current.categoryId)
+    .sort((a, b) => a.order - b.order);
+  const idx = siblings.findIndex((item) => item.id === id);
+  const swap = idx + dir;
+  if (idx < 0 || swap < 0 || swap >= siblings.length) redirect("/admin/projects");
+  const moving = siblings[idx]!;
+  const other = siblings[swap]!;
+  const orderA = moving.order;
+  const orderB = other.order;
+  await store.setProjects({
+    ...doc,
+    items: doc.items.map((item) => {
+      if (item.id === moving.id) return { ...item, order: orderB };
+      if (item.id === other.id) return { ...item, order: orderA };
+      return item;
+    }),
+  });
+  revalidatePublic();
+  await scheduleBackup(store);
+  await flashRedirect("/admin/projects", flashOk(t("admin.projects.reordered")));
 }
 
 export { flashOk, flashErr };

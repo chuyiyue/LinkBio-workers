@@ -11,6 +11,7 @@ const eslintConfig = [
     ignores: [
       ".next/**",
       ".open-next/**",
+      ".wrangler/**",
       "node_modules/**",
       "public/icons/**",
       "src/icons/_registry.ts",

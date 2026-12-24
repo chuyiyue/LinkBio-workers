@@ -70,13 +70,21 @@ export function AdminSelect({
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Select.Root name={name} defaultValue={initial}>
         <Select.Trigger id={id} className={selectTriggerClass}>
-          <Select.Value className="min-w-0 truncate" placeholder={placeholder} />
+          <Select.Value className="min-w-0 truncate" placeholder={placeholder}>
+            {(value) => options.find((opt) => opt.value === value)?.label ?? placeholder ?? ""}
+          </Select.Value>
           <Select.Icon className="shrink-0 text-admin-muted">
             <ChevronDown className="size-4" />
           </Select.Icon>
         </Select.Trigger>
         <Select.Portal>
-          <Select.Positioner className="outline-none" sideOffset={6} alignItemWithTrigger={false}>
+          <Select.Positioner
+            className="outline-none"
+            side="bottom"
+            sideOffset={6}
+            alignItemWithTrigger={false}
+            collisionAvoidance={{ side: "none" }}
+          >
             <Select.Popup className={selectPopupClass}>
               <Select.List>
                 {options.map((opt) => (

@@ -43,9 +43,9 @@ export function CheckboxField({
   className?: string;
 }) {
   return (
-    <label className={cn("flex items-center gap-2 text-sm text-admin-text", className)}>
+    <label className={cn("flex min-h-11 items-center justify-between gap-3 text-sm text-admin-text", className)}>
+      <span className="min-w-0">{children}</span>
       <Checkbox name={name} value={value} defaultChecked={defaultChecked} />
-      <span>{children}</span>
     </label>
   );
 }

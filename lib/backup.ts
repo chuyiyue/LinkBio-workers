@@ -502,6 +502,7 @@ export async function applyBackupJson(
       links: clean.links as never,
       settings: clean.settings as never,
       analytics: clean.analytics as never,
+      projects: clean.projects as never,
     });
     return { ok: true, error: "" };
   } catch (e) {

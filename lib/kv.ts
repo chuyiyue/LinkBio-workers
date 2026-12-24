@@ -1,3 +1,4 @@
+import { readGithubRepo, type GithubCacheEntry, type GithubRepoSpec } from "./github-repo";
 import {
   DEFAULT_ANALYTICS,
   DEFAULT_BACKUP_CONFIG,
@@ -5,17 +6,23 @@ import {
   DEFAULT_LINKS,
   DEFAULT_PROFILE,
   DEFAULT_SETTINGS,
+  FONT_IDS,
   KV_KEYS,
   LOGIN_RATE_LIMIT,
+  type AdvancedFeatures,
   type Analytics,
   type BackupConfig,
   type BackupPayload,
   type BackupState,
   type ColorMode,
+  type FontId,
   type FooterMode,
   type LinkItem,
   type Locale,
   type Profile,
+  type ProjectCategory,
+  type ProjectItem,
+  type ProjectsDoc,
   type Settings,
   type SiteData,
   type ThemeColorMode,
@@ -38,7 +45,15 @@ export class BioStore {
   constructor(private readonly kv: KVNamespace) {}
 
   async getProfile(): Promise<Profile> {
-    return (await this.getJson<Profile>(KV_KEYS.PROFILE)) ?? { ...DEFAULT_PROFILE };
+    const raw = await this.getJson<Partial<Profile>>(KV_KEYS.PROFILE);
+    if (!raw) return { ...DEFAULT_PROFILE };
+    return {
+      ...DEFAULT_PROFILE,
+      ...raw,
+      bioLong: str(raw.bioLong, 20000),
+      bioLongZh: str(raw.bioLongZh, 20000),
+      bioLongEn: str(raw.bioLongEn, 20000),
+    };
   }
 
   async setProfile(profile: Profile): Promise<void> {
@@ -48,7 +63,9 @@ export class BioStore {
   async getLinks(): Promise<LinkItem[]> {
     const links = await this.getJson<LinkItem[]>(KV_KEYS.LINKS);
     if (!links) return DEFAULT_LINKS.map((l) => ({ ...l }));
-    return links.sort((a, b) => a.order - b.order);
+    return links
+      .map((l) => ({ ...l, social: l.social === true }))
+      .sort((a, b) => a.order - b.order);
   }
 
   async setLinks(links: LinkItem[]): Promise<void> {
@@ -60,12 +77,33 @@ export class BioStore {
 
   async getSettings(): Promise<Settings> {
     const raw = await this.getJson<Partial<Settings>>(KV_KEYS.SETTINGS);
-    if (!raw) return { ...DEFAULT_SETTINGS };
+    if (!raw) return { ...DEFAULT_SETTINGS, features: { ...DEFAULT_SETTINGS.features } };
     return sanitizeSettings(raw);
   }
 
   async setSettings(settings: Settings): Promise<void> {
     await this.kv.put(KV_KEYS.SETTINGS, JSON.stringify(settings));
+  }
+
+  async getProjects(): Promise<ProjectsDoc> {
+    const raw = await this.getJson<Partial<ProjectsDoc>>(KV_KEYS.PROJECTS);
+    if (!raw) return { categories: [], items: [] };
+    return sanitizeProjects(raw);
+  }
+
+  async setProjects(doc: ProjectsDoc): Promise<void> {
+    await this.kv.put(KV_KEYS.PROJECTS, JSON.stringify(sanitizeProjects(doc)));
+  }
+
+  /** Stars and archived flag. Fresh for 6h. Failures keep the previous value and back off for 1h. */
+  async getGithubMeta(spec: GithubRepoSpec): Promise<GithubCacheEntry> {
+    return readGithubRepo({
+      kv: {
+        get: (key) => this.kv.get(key, "text"),
+        put: (key, value) => this.kv.put(key, value),
+      },
+      spec,
+    });
   }
 
   /**
@@ -150,10 +188,11 @@ export class BioStore {
     const includeAnalytics = options?.includeAnalytics !== false;
     const includeBackupConfig = options?.includeBackupConfig === true;
     const includeBackupSecrets = options?.includeBackupSecrets === true;
-    const [profile, links, settings, analytics, backup] = await Promise.all([
+    const [profile, links, settings, projects, analytics, backup] = await Promise.all([
       this.getProfile(),
       this.getLinks(),
       this.getSettings(),
+      this.getProjects(),
       includeAnalytics ? this.getAnalytics() : Promise.resolve(null),
       includeBackupConfig ? this.getBackupConfig() : Promise.resolve(null),
     ]);
@@ -163,6 +202,7 @@ export class BioStore {
       profile,
       links,
       settings,
+      projects,
     };
     if (analytics) payload.analytics = analytics;
     if (backup) {
@@ -182,13 +222,21 @@ export class BioStore {
   }
 
   async importAll(
-    data: Partial<SiteData> & { backup?: Partial<BackupConfig>; version?: number },
+    data: Partial<SiteData> & {
+      backup?: Partial<BackupConfig>;
+      projects?: {
+        categories?: Array<Partial<ProjectCategory> | null | undefined>;
+        items?: Array<Partial<ProjectItem> | null | undefined>;
+      };
+      version?: number;
+    },
   ): Promise<void> {
     const ops: Promise<void>[] = [];
     if (data.profile) ops.push(this.setProfile(sanitizeProfile(data.profile)));
     if (data.links) ops.push(this.setLinks(data.links.map(sanitizeLink)));
     if (data.settings) ops.push(this.setSettings(sanitizeSettings(data.settings)));
     if (data.analytics) ops.push(this.setAnalytics(sanitizeAnalytics(data.analytics)));
+    if (data.projects) ops.push(this.setProjects(sanitizeProjects(data.projects)));
     if (data.backup) ops.push(this.importBackupConfig(data.backup));
     await Promise.all(ops);
   }
@@ -431,6 +479,9 @@ export function sanitizeProfile(input: Partial<Profile>): Profile {
     avatar: sanitizeUrl(str(input.avatar, 2000)),
     location: str(input.location, 120),
     email: str(input.email, 120),
+    bioLong: str(input.bioLong, 20000),
+    bioLongZh: str(input.bioLongZh, 20000),
+    bioLongEn: str(input.bioLongEn, 20000),
   };
 }
 
@@ -443,6 +494,7 @@ export function sanitizeLink(input: Partial<LinkItem>, index = 0): LinkItem {
     icon: str(input.icon, 40) || "link",
     order: typeof input.order === "number" && Number.isFinite(input.order) ? input.order : index,
     enabled: input.enabled !== false,
+    social: input.social === true,
   };
 }
 
@@ -454,7 +506,12 @@ const LOCALES: Locale[] = ["zh-CN", "en"];
  * Migrate / normalize settings from KV or forms.
  * colorMode wins; legacy darkMode only used when colorMode is missing.
  */
-export function sanitizeSettings(input: Partial<Settings> & { darkMode?: boolean }): Settings {
+export function sanitizeSettings(
+  input: Omit<Partial<Settings>, "features"> & {
+    darkMode?: boolean;
+    features?: Partial<AdvancedFeatures>;
+  },
+): Settings {
   const accent = str(input.accentColor, 20);
   const customColor = str(input.customColor, 20);
   const modeRaw = str(input.footerMode, 20) as FooterMode;
@@ -485,10 +542,30 @@ export function sanitizeSettings(input: Partial<Settings> & { darkMode?: boolean
     showFooter: input.showFooter !== false && footerMode !== "off",
     footerMode: input.showFooter === false ? "off" : footerMode,
     footerText: str(input.footerText, 500),
+    advancedMode: input.advancedMode === true,
+    features: sanitizeFeatures(input.features),
+    font: sanitizeFont(input.font),
   };
 }
 
-function resolveColorMode(input: Partial<Settings> & { darkMode?: boolean }): ColorMode {
+function sanitizeFeatures(input: Partial<AdvancedFeatures> | undefined): AdvancedFeatures {
+  const src = input && typeof input === "object" ? input : {};
+  return {
+    nav: src.nav === true,
+    projects: src.projects === true,
+    longBio: src.longBio === true,
+    social: src.social === true,
+    bilingual: src.bilingual === true,
+    font: src.font === true,
+  };
+}
+
+function sanitizeFont(input: unknown): FontId {
+  const raw = str(input, 20);
+  return (FONT_IDS as readonly string[]).includes(raw) ? (raw as FontId) : DEFAULT_SETTINGS.font;
+}
+
+function resolveColorMode(input: { colorMode?: ColorMode; darkMode?: boolean }): ColorMode {
   const raw = str(input.colorMode, 16) as ColorMode;
   if (COLOR_MODES.includes(raw)) return raw;
   // Legacy: only darkMode present
@@ -498,7 +575,7 @@ function resolveColorMode(input: Partial<Settings> & { darkMode?: boolean }): Co
   return DEFAULT_SETTINGS.colorMode;
 }
 
-function resolveThemeColorMode(input: Partial<Settings>): ThemeColorMode {
+function resolveThemeColorMode(input: { themeColorMode?: ThemeColorMode; accentColor?: string }): ThemeColorMode {
   const raw = str(input.themeColorMode, 16) as ThemeColorMode;
   if (THEME_COLOR_MODES.includes(raw)) return raw;
   // Legacy: if accentColor was actively customized, treat it as custom mode
@@ -527,6 +604,71 @@ export function sanitizeAnalytics(input: Partial<Analytics>): Analytics {
         ? input.lastUpdated
         : new Date().toISOString(),
   };
+}
+
+export function sanitizeHttpsUrl(url: string): string {
+  const clean = sanitizeUrl(url);
+  return clean.startsWith("https:") ? clean : "";
+}
+
+const ID_RE = /^[a-zA-Z0-9._:-]{1,64}$/;
+
+function cleanId(input: unknown): string {
+  const raw = str(input, 64);
+  return ID_RE.test(raw) ? raw : crypto.randomUUID();
+}
+
+export function sanitizeCategory(input: Partial<ProjectCategory>, index = 0): ProjectCategory {
+  return {
+    id: cleanId(input.id),
+    name: str(input.name, 80),
+    nameZh: str(input.nameZh, 80),
+    nameEn: str(input.nameEn, 80),
+    order: typeof input.order === "number" && Number.isFinite(input.order) ? input.order : index,
+  };
+}
+
+export function sanitizeProject(input: Partial<ProjectItem>, index = 0): ProjectItem {
+  return {
+    id: cleanId(input.id),
+    categoryId: str(input.categoryId, 64),
+    name: str(input.name, 80),
+    nameZh: str(input.nameZh, 80),
+    nameEn: str(input.nameEn, 80),
+    summary: str(input.summary, 1000),
+    summaryZh: str(input.summaryZh, 1000),
+    summaryEn: str(input.summaryEn, 1000),
+    logo: sanitizeHttpsUrl(str(input.logo, 2000)),
+    website: sanitizeUrl(str(input.website, 2000)),
+    github: sanitizeUrl(str(input.github, 2000)),
+    enabled: input.enabled !== false,
+    order: typeof input.order === "number" && Number.isFinite(input.order) ? input.order : index,
+  };
+}
+
+export function sanitizeProjects(
+  input:
+    | {
+        categories?: Array<Partial<ProjectCategory> | null | undefined>;
+        items?: Array<Partial<ProjectItem> | null | undefined>;
+      }
+    | null
+    | undefined,
+): ProjectsDoc {
+  const categoriesIn = Array.isArray(input?.categories) ? input.categories : [];
+  const itemsIn = Array.isArray(input?.items) ? input.items : [];
+  const categories = categoriesIn
+    .map((item, index) => sanitizeCategory(item || {}, index))
+    .sort((a, b) => a.order - b.order);
+  const known = new Set(categories.map((c) => c.id));
+  const items = itemsIn
+    .map((item, index) => sanitizeProject(item || {}, index))
+    .map((item) => ({
+      ...item,
+      categoryId: known.has(item.categoryId) ? item.categoryId : "",
+    }))
+    .sort((a, b) => a.order - b.order);
+  return { categories, items };
 }
 
 export function sanitizeUrl(url: string): string {

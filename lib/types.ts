@@ -7,6 +7,14 @@ export interface Profile {
   avatar: string;
   location: string;
   email: string;
+  /**
+   * Long intro markdown.
+   * `bioLong` is the primary field (used when bilingual content is off, and as fallback).
+   * `bioLongZh` / `bioLongEn` are optional copies. Empty falls back to the other language, then primary.
+   */
+  bioLong: string;
+  bioLongZh: string;
+  bioLongEn: string;
 }
 
 export interface LinkItem {
@@ -16,6 +24,12 @@ export interface LinkItem {
   icon: string;
   order: number;
   enabled: boolean;
+  /**
+   * When true, and advanced mode plus the social-row switch are on,
+   * this link renders in the icon row instead of the list.
+   * Default false. Same link record — not a second collection.
+   */
+  social: boolean;
 }
 
 /**
@@ -35,6 +49,30 @@ export type ThemeColorMode = "default" | "system" | "custom";
 
 /** UI locale for public + admin chrome (user content is not translated) */
 export type Locale = "zh-CN" | "en";
+
+/** Public font pack. `system` does not load any webfont. */
+export type FontId = "system" | "maple" | "sans" | "serif";
+
+export const FONT_IDS: readonly FontId[] = ["system", "maple", "sans", "serif"];
+
+/**
+ * Independent switches inside advanced mode.
+ * Ignored on the public site when `advancedMode` is false. Values are still stored.
+ */
+export interface AdvancedFeatures {
+  /** Top navigation (Me / Projects) */
+  nav: boolean;
+  /** /projects route and project cards */
+  projects: boolean;
+  /** Long markdown intro on the home page */
+  longBio: boolean;
+  /** Social icon row for links marked `social` */
+  social: boolean;
+  /** Use optional zh/en copies of long bio, project, and category text */
+  bilingual: boolean;
+  /** Apply `settings.font` instead of the system font */
+  font: boolean;
+}
 
 export interface Settings {
   theme: string;
@@ -62,6 +100,14 @@ export interface Settings {
   footerMode: FooterMode;
   /** Custom footer text (plain text; HTML-escaped). Empty → site name */
   footerText: string;
+  /**
+   * Master switch for the advanced public layout.
+   * False keeps the original minimal page. Feature data is retained.
+   */
+  advancedMode: boolean;
+  features: AdvancedFeatures;
+  /** Selected font pack. Applied only when advanced mode and `features.font` are on. */
+  font: FontId;
 }
 
 export interface Analytics {
@@ -75,6 +121,42 @@ export interface SiteData {
   links: LinkItem[];
   settings: Settings;
   analytics: Analytics;
+}
+
+/**
+ * Bilingual text fields:
+ * - primary (`name` / `summary`) is required for display when bilingual is off
+ * - `*Zh` / `*En` are optional; a blank copy falls back to the other language, then primary
+ */
+export interface ProjectCategory {
+  id: string;
+  name: string;
+  nameZh: string;
+  nameEn: string;
+  order: number;
+}
+
+export interface ProjectItem {
+  id: string;
+  categoryId: string;
+  name: string;
+  nameZh: string;
+  nameEn: string;
+  summary: string;
+  summaryZh: string;
+  summaryEn: string;
+  /** https logo URL. Empty hides the image. */
+  logo: string;
+  website: string;
+  /** GitHub repo URL, preferably https://github.com/owner/repo */
+  github: string;
+  enabled: boolean;
+  order: number;
+}
+
+export interface ProjectsDoc {
+  categories: ProjectCategory[];
+  items: ProjectItem[];
 }
 
 /** Optional remote backup — credentials stored in KV as plain text (user-configured). */
@@ -131,6 +213,11 @@ export interface BackupPayload {
   links: LinkItem[];
   settings: Settings;
   analytics?: Analytics;
+  /**
+   * Projects document. Absent on backups exported before projects existed.
+   * Import leaves the stored projects untouched when this key is missing.
+   */
+  projects?: ProjectsDoc;
   /** Optional remote backup config (may contain user-entered tokens in plain text) */
   backup?: BackupConfig;
 }
@@ -152,6 +239,8 @@ export const KV_KEYS = {
   BACKUP_CONFIG: "backup:config",
   /** Last backup attempt status */
   BACKUP_STATE: "backup:state",
+  /** Project categories + cards */
+  PROJECTS: "projects",
 } as const;
 
 export const DEFAULT_PROFILE: Profile = {
@@ -161,6 +250,23 @@ export const DEFAULT_PROFILE: Profile = {
   avatar: "",
   location: "",
   email: "",
+  bioLong: "",
+  bioLongZh: "",
+  bioLongEn: "",
+};
+
+export const DEFAULT_FEATURES: AdvancedFeatures = {
+  nav: false,
+  projects: false,
+  longBio: false,
+  social: false,
+  bilingual: false,
+  font: false,
+};
+
+export const DEFAULT_PROJECTS: ProjectsDoc = {
+  categories: [],
+  items: [],
 };
 
 export const DEFAULT_LINKS: LinkItem[] = [
@@ -171,6 +277,7 @@ export const DEFAULT_LINKS: LinkItem[] = [
     icon: "github",
     order: 0,
     enabled: true,
+    social: false,
   },
   {
     id: "link-website",
@@ -179,6 +286,7 @@ export const DEFAULT_LINKS: LinkItem[] = [
     icon: "globe",
     order: 1,
     enabled: true,
+    social: false,
   },
 ];
 
@@ -198,6 +306,9 @@ export const DEFAULT_SETTINGS: Settings = {
   showFooter: true,
   footerMode: "default",
   footerText: "",
+  advancedMode: false,
+  features: { ...DEFAULT_FEATURES },
+  font: "system",
 };
 
 export const DEFAULT_ANALYTICS: Analytics = {

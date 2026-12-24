@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
+import { InfoTip } from "@/components/admin/info-tip";
 import { Input, InputArea } from "@/components/base/field";
 import { SubmitButton } from "@/components/base/submit-button";
+import { featureOn } from "@/lib/features";
 import { saveProfileAction } from "../actions";
 import { AdminPageHeader, AdminSection } from "@/components/admin/app-shell";
 import { Flash } from "@/components/admin/flash";
@@ -18,7 +20,9 @@ export default async function ProfilePage({
   searchParams: Promise<{ msg?: string }>;
 }) {
   if (!(await isAdminSession())) redirect("/admin/login");
-  const { store, t } = await getAdminUi();
+  const { store, settings, t } = await getAdminUi();
+  const longBio = featureOn(settings, "longBio");
+  const bilingual = featureOn(settings, "bilingual");
   const profile = await store.getProfile();
   const csrf = await getCsrfToken();
   const sp = await searchParams;
@@ -56,6 +60,44 @@ export default async function ProfilePage({
             maxLength={500}
             rows={4}
           />
+          {longBio ? (
+            <div className="space-y-4">
+              <input type="hidden" name="longBioPresent" value="1" />
+              <div className="flex items-center gap-1.5 text-sm font-medium text-admin-text">
+                <span>{t("admin.profile.longBio")}</span>
+                <InfoTip label={t("admin.advanced.about")} text={t("admin.profile.longBioHint")} />
+              </div>
+              <InputArea
+                id="bioLong"
+                name="bioLong"
+                label={t("admin.profile.longBioPrimary")}
+                defaultValue={profile.bioLong}
+                maxLength={20000}
+                rows={8}
+              />
+              {bilingual ? (
+                <>
+                  <input type="hidden" name="bilingualPresent" value="1" />
+                  <InputArea
+                    id="bioLongZh"
+                    name="bioLongZh"
+                    label={t("admin.profile.longBioZh")}
+                    defaultValue={profile.bioLongZh}
+                    maxLength={20000}
+                    rows={6}
+                  />
+                  <InputArea
+                    id="bioLongEn"
+                    name="bioLongEn"
+                    label={t("admin.profile.longBioEn")}
+                    defaultValue={profile.bioLongEn}
+                    maxLength={20000}
+                    rows={6}
+                  />
+                </>
+              ) : null}
+            </div>
+          ) : null}
           <Input
             id="avatar"
             name="avatar"

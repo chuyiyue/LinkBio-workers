@@ -1,17 +1,8 @@
 import type { Metadata } from "next";
-import { ProfileCard } from "@/components/public/profile-card";
-import { LinkList } from "@/components/public/link-list";
-import { SiteFooter } from "@/components/public/site-footer";
-import { ThemeToolbar } from "@/components/public/theme-toolbar";
-import { isAdminSession } from "@/lib/auth";
-import { getEnv, getLinks, getProfile, getRequestPrefs, getSettings, getStore } from "@/lib/data";
-import { waitUntil } from "@/lib/env";
-import { isLikelyBot } from "@/lib/security";
+import { PublicFrame } from "@/components/public/public-frame";
+import { getEnv, getProfile, getRequestPrefs, getSettings } from "@/lib/data";
 import { publicPageMetadata } from "@/lib/seo";
-import { createT, htmlLang } from "@/lib/i18n";
-import { getTheme, resolveThemeId } from "@/lib/themes";
-import { buildThemeColorOverrideCss, resolveColorSeed } from "@/lib/theme-colors";
-import { cn } from "@/lib/utils";
+import { createT } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -50,89 +41,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PublicPage() {
-  const env = await getEnv();
-  const store = await getStore();
-  const siteName = env.SITE_NAME || "LinkBio";
-  const [profile, links, settings] = await Promise.all([getProfile(), getLinks(), getSettings()]);
-  const { colorMode, localePref, locale, hdrs } = await getRequestPrefs(settings);
-
-  if (!isLikelyBot(hdrs)) {
-    await waitUntil(store.incrementPageViews());
-  }
-  const themeId = resolveThemeId(settings.theme, env.DEFAULT_THEME);
-  const theme = getTheme(themeId);
-  const t = createT(locale);
-  const isAdmin = await isAdminSession();
-
-  const seed = resolveColorSeed(settings.themeColorMode, settings.customColor);
-  const dynamicColorCss = seed ? buildThemeColorOverrideCss(seed, themeId) : null;
-
-  const hasBg = Boolean(settings.background && /^https?:\/\//i.test(settings.background));
-  const useGradient = Boolean(theme.features?.gradientBg) && !hasBg;
-
-  return (
-    <>
-      {dynamicColorCss ? (
-        <style
-          id="theme-color-override"
-          dangerouslySetInnerHTML={{ __html: dynamicColorCss }}
-        />
-      ) : null}
-      {/*
-        Use a real box (not display:contents) so [data-theme-id] descendant
-        selectors in theme tokens.css apply reliably.
-      */}
-      <div
-        lang={htmlLang(locale)}
-        data-theme={colorMode}
-        data-theme-id={themeId}
-        className="relative min-h-screen min-h-dvh bg-background text-foreground"
-      >
-        <ThemeToolbar
-          colorMode={colorMode}
-          localePref={localePref}
-          labels={{
-            color: t("public.toolbar.color"),
-            system: t("public.toolbar.color.system"),
-            light: t("public.toolbar.color.light"),
-            dark: t("public.toolbar.color.dark"),
-            locale: t("public.toolbar.locale"),
-            auto: t("public.toolbar.locale.auto"),
-            zh: t("public.toolbar.locale.zh"),
-            en: t("public.toolbar.locale.en"),
-          }}
-        />
-        <main
-          className={cn("theme-page", useGradient && "theme-page--gradient")}
-          style={
-            hasBg
-              ? {
-                  backgroundImage: `linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),url(${settings.background})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                }
-              : undefined
-          }
-        >
-          <div className="theme-stack">
-            <div className="theme-card flex w-full min-w-0 flex-col items-center gap-[inherit]">
-              <ProfileCard profile={profile} />
-              <LinkList links={links} emptyLabel={t("public.emptyLinks")} />
-            </div>
-            <SiteFooter
-              settings={settings}
-              siteName={siteName}
-              isAdmin={isAdmin}
-              defaultText={t("public.footer.site", { siteName })}
-            />
-          </div>
-        </main>
-      </div>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `document.documentElement.setAttribute('data-theme',${JSON.stringify(colorMode)});document.documentElement.setAttribute('data-theme-id',${JSON.stringify(themeId)});document.documentElement.lang=${JSON.stringify(htmlLang(locale))};`,
-        }}
-      />
-    </>
-  );
+  return <PublicFrame page="home" />;
 }

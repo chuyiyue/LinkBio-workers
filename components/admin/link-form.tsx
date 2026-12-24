@@ -2,6 +2,8 @@ import { LinkButton } from "@/components/base/button";
 import { IconSelect } from "@/components/admin/icon-select";
 import { Input } from "@/components/base/field";
 import { SubmitButton } from "@/components/base/submit-button";
+import { Checkbox } from "@/components/base/checkbox";
+import { InfoTip } from "@/components/admin/info-tip";
 import { SwitchField } from "@/components/base/switch";
 import { CSRF_FIELD } from "@/lib/security";
 import type { LinkItem } from "@/lib/types";
@@ -12,11 +14,13 @@ export function LinkFields({
   t,
   item,
   submitLabel,
+  showSocial,
 }: {
   csrf: string;
   t: TranslateFn;
   item?: LinkItem;
   submitLabel: string;
+  showSocial?: boolean;
 }) {
   return (
     <div className="space-y-4">
@@ -49,6 +53,18 @@ export function LinkFields({
       <SwitchField name="enabled" defaultChecked={item ? item.enabled : true}>
         {t("admin.links.enabled")}
       </SwitchField>
+      {showSocial ? (
+        <>
+          <input type="hidden" name="socialPresent" value="1" />
+          <div className="flex min-h-11 items-center justify-between gap-3 text-sm text-admin-text">
+            <span className="inline-flex items-center gap-1.5">
+              <label htmlFor="social">{t("admin.links.social")}</label>
+              <InfoTip label={t("admin.advanced.about")} text={t("admin.links.socialHint")} />
+            </span>
+            <Checkbox id="social" name="social" value="1" defaultChecked={item?.social === true} />
+          </div>
+        </>
+      ) : null}
       <div className="admin-form-actions">
         <SubmitButton type="submit" variant="primary" pendingLabel={t("admin.common.saving")}>
           {submitLabel}
