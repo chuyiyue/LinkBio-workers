@@ -454,16 +454,6 @@ export async function saveAdvancedAction(formData: FormData) {
   await flashRedirect("/admin/advanced", flashOk(t("admin.advanced.saved")));
 }
 
-function bilingualPatch(formData: FormData, currentZh: string, currentEn: string) {
-  if (formData.get("bilingualPresent") !== "1") {
-    return { zh: currentZh, en: currentEn };
-  }
-  return {
-    zh: String(formData.get("textZh") || ""),
-    en: String(formData.get("textEn") || ""),
-  };
-}
-
 export async function saveCategoryAction(formData: FormData) {
   const id = String(formData.get("id") || "").trim();
   const failPath = id ? `/admin/projects/categories/${encodeURIComponent(id)}` : "/admin/projects/categories/new";
@@ -480,16 +470,13 @@ export async function saveCategoryAction(formData: FormData) {
     doc.categories.push({
       id: crypto.randomUUID(),
       name,
-      nameZh: formData.get("bilingualPresent") === "1" ? String(formData.get("textZh") || "") : "",
-      nameEn: formData.get("bilingualPresent") === "1" ? String(formData.get("textEn") || "") : "",
       order,
     });
   } else {
     const idx = doc.categories.findIndex((cat) => cat.id === id);
     if (idx < 0) await flashRedirect("/admin/projects", flashErr(t("admin.projects.categoryNotFound")));
     const prev = doc.categories[idx]!;
-    const extra = bilingualPatch(formData, prev.nameZh, prev.nameEn);
-    doc.categories[idx] = { ...prev, name, nameZh: extra.zh, nameEn: extra.en };
+    doc.categories[idx] = { ...prev, name };
   }
   await store.setProjects(doc);
   revalidatePublic();
@@ -564,8 +551,6 @@ export async function saveProjectAction(formData: FormData) {
       id: crypto.randomUUID(),
       categoryId,
       name,
-      nameZh: formData.get("bilingualPresent") === "1" ? String(formData.get("nameZh") || "") : "",
-      nameEn: formData.get("bilingualPresent") === "1" ? String(formData.get("nameEn") || "") : "",
       summary: String(formData.get("summary") || ""),
       summaryZh: formData.get("bilingualPresent") === "1" ? String(formData.get("summaryZh") || "") : "",
       summaryEn: formData.get("bilingualPresent") === "1" ? String(formData.get("summaryEn") || "") : "",
@@ -584,8 +569,6 @@ export async function saveProjectAction(formData: FormData) {
       ...prev,
       categoryId,
       name,
-      nameZh: keepLang ? prev.nameZh : String(formData.get("nameZh") || ""),
-      nameEn: keepLang ? prev.nameEn : String(formData.get("nameEn") || ""),
       summary: String(formData.get("summary") || ""),
       summaryZh: keepLang ? prev.summaryZh : String(formData.get("summaryZh") || ""),
       summaryEn: keepLang ? prev.summaryEn : String(formData.get("summaryEn") || ""),

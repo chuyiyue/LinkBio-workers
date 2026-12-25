@@ -36,12 +36,6 @@ export function ProjectFields({
         required
         maxLength={80}
       />
-      {bilingual ? (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Input id="nameZh" name="nameZh" label={t("admin.projects.nameZh")} defaultValue={item?.nameZh ?? ""} maxLength={80} />
-          <Input id="nameEn" name="nameEn" label={t("admin.projects.nameEn")} defaultValue={item?.nameEn ?? ""} maxLength={80} />
-        </div>
-      ) : null}
       <InputArea
         id="summary"
         name="summary"
@@ -93,20 +87,17 @@ export function CategoryFields({
   csrf,
   t,
   item,
-  bilingual,
   submitLabel,
 }: {
   csrf: string;
   t: TranslateFn;
   item?: ProjectCategory;
-  bilingual: boolean;
   submitLabel: string;
 }) {
   return (
     <div className="space-y-4">
       <input type="hidden" name={CSRF_FIELD} value={csrf} />
       {item ? <input type="hidden" name="id" value={item.id} /> : null}
-      {bilingual ? <input type="hidden" name="bilingualPresent" value="1" /> : null}
       <Input
         id="name"
         name="name"
@@ -115,18 +106,6 @@ export function CategoryFields({
         required
         maxLength={80}
       />
-      {bilingual ? (
-        <div className="space-y-3">
-          <div className="flex items-center gap-1.5 text-sm text-admin-text">
-            <span>{t("admin.advanced.bilingual")}</span>
-            <InfoTip label={t("admin.advanced.about")} text={t("admin.advanced.bilingualHint")} />
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Input id="textZh" name="textZh" label={t("admin.projects.nameZh")} defaultValue={item?.nameZh ?? ""} maxLength={80} />
-            <Input id="textEn" name="textEn" label={t("admin.projects.nameEn")} defaultValue={item?.nameEn ?? ""} maxLength={80} />
-          </div>
-        </div>
-      ) : null}
       <div className="admin-form-actions">
         <SubmitButton type="submit" variant="primary" pendingLabel={t("admin.common.saving")}>
           {submitLabel}

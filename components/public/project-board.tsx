@@ -33,7 +33,7 @@ export function ProjectBoard({
   const groups = categories
     .map((cat) => ({
       id: cat.id,
-      name: pickLocalized(cat.name, cat.nameZh, cat.nameEn, locale, bilingual) || cat.name,
+      name: cat.name,
       items: enabled.filter((item) => item.categoryId === cat.id),
     }))
     .filter((group) => group.items.length > 0);
@@ -49,7 +49,7 @@ export function ProjectBoard({
           <h2 className="theme-project-heading">{group.name}</h2>
           <div className="theme-project-grid">
             {group.items.map((item) => {
-              const name = pickLocalized(item.name, item.nameZh, item.nameEn, locale, bilingual) || item.name;
+              const name = item.name;
               const summary = pickLocalized(item.summary, item.summaryZh, item.summaryEn, locale, bilingual);
               const meta = metas[item.id];
               const stars = meta && typeof meta.stars === "number" ? meta.stars : null;

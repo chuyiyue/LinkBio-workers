@@ -7,7 +7,6 @@ import { Flash } from "@/components/admin/flash";
 import { isAdminSession } from "@/lib/auth";
 import { getAdminUi } from "@/lib/admin-ui";
 import { getCsrfToken } from "@/lib/csrf";
-import { featureOn } from "@/lib/features";
 import { resolveAdminFlash } from "@/lib/flash";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +20,7 @@ export default async function EditCategoryPage({
 }) {
   if (!(await isAdminSession())) redirect("/admin/login");
   const { id } = await params;
-  const { store, settings, t } = await getAdminUi();
+  const { store, t } = await getAdminUi();
   const doc = await store.getProjects();
   const item = doc.categories.find((cat) => cat.id === id);
   if (!item) notFound();
@@ -41,7 +40,6 @@ export default async function EditCategoryPage({
             csrf={csrf}
             t={t}
             item={item}
-            bilingual={featureOn(settings, "bilingual")}
             submitLabel={t("admin.projects.save")}
           />
         </form>

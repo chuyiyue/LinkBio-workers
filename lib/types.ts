@@ -68,7 +68,10 @@ export interface AdvancedFeatures {
   longBio: boolean;
   /** Social icon row for links marked `social` */
   social: boolean;
-  /** Use optional zh/en copies of long bio, project, and category text */
+  /**
+   * Use optional zh/en copies of the long bio and project summaries.
+   * Project and category names are a single field and ignore this switch.
+   */
   bilingual: boolean;
   /** Apply `settings.font` instead of the system font */
   font: boolean;
@@ -124,15 +127,14 @@ export interface SiteData {
 }
 
 /**
- * Bilingual text fields:
- * - primary (`name` / `summary`) is required for display when bilingual is off
- * - `*Zh` / `*En` are optional; a blank copy falls back to the other language, then primary
+ * Names are one `name` string. Older rows may still store `nameZh` / `nameEn`;
+ * readers fold those into `name` and do not keep the pair.
+ * Summaries stay bilingual: `summary` is the primary, `summaryZh` / `summaryEn`
+ * are optional copies used only while the bilingual switch is on.
  */
 export interface ProjectCategory {
   id: string;
   name: string;
-  nameZh: string;
-  nameEn: string;
   order: number;
 }
 
@@ -140,8 +142,6 @@ export interface ProjectItem {
   id: string;
   categoryId: string;
   name: string;
-  nameZh: string;
-  nameEn: string;
   summary: string;
   summaryZh: string;
   summaryEn: string;

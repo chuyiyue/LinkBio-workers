@@ -7,7 +7,6 @@ import { Flash } from "@/components/admin/flash";
 import { isAdminSession } from "@/lib/auth";
 import { getAdminUi } from "@/lib/admin-ui";
 import { getCsrfToken } from "@/lib/csrf";
-import { featureOn } from "@/lib/features";
 import { resolveAdminFlash } from "@/lib/flash";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +17,7 @@ export default async function NewCategoryPage({
   searchParams: Promise<{ msg?: string }>;
 }) {
   if (!(await isAdminSession())) redirect("/admin/login");
-  const { settings, t } = await getAdminUi();
+  const { t } = await getAdminUi();
   const csrf = await getCsrfToken();
   const flash = await resolveAdminFlash((await searchParams).msg);
 
@@ -34,7 +33,6 @@ export default async function NewCategoryPage({
           <CategoryFields
             csrf={csrf}
             t={t}
-            bilingual={featureOn(settings, "bilingual")}
             submitLabel={t("admin.projects.addCategory")}
           />
         </form>

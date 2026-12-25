@@ -225,8 +225,8 @@ export class BioStore {
     data: Partial<SiteData> & {
       backup?: Partial<BackupConfig>;
       projects?: {
-        categories?: Array<Partial<ProjectCategory> | null | undefined>;
-        items?: Array<Partial<ProjectItem> | null | undefined>;
+        categories?: Array<LegacyNamed<ProjectCategory> | null | undefined>;
+        items?: Array<LegacyNamed<ProjectItem> | null | undefined>;
       };
       version?: number;
     },
@@ -618,23 +618,34 @@ function cleanId(input: unknown): string {
   return ID_RE.test(raw) ? raw : crypto.randomUUID();
 }
 
-export function sanitizeCategory(input: Partial<ProjectCategory>, index = 0): ProjectCategory {
+/** Stored shape plus the retired bilingual name pair from older KV rows and backups. */
+type LegacyNamed<T> = Partial<T> & { nameZh?: unknown; nameEn?: unknown };
+
+/**
+ * Fold a retired name pair into one string.
+ * Non-empty Chinese wins, then English, then the existing name, so a blank pair does not wipe a name.
+ */
+export function mergeLegacyName(input: LegacyNamed<{ name?: string }> | null | undefined): string {
+  const src = input && typeof input === "object" ? input : {};
+  const zh = str(src.nameZh, 80);
+  const en = str(src.nameEn, 80);
+  const name = str(src.name, 80);
+  return zh || en || name;
+}
+
+export function sanitizeCategory(input: LegacyNamed<ProjectCategory>, index = 0): ProjectCategory {
   return {
     id: cleanId(input.id),
-    name: str(input.name, 80),
-    nameZh: str(input.nameZh, 80),
-    nameEn: str(input.nameEn, 80),
+    name: mergeLegacyName(input),
     order: typeof input.order === "number" && Number.isFinite(input.order) ? input.order : index,
   };
 }
 
-export function sanitizeProject(input: Partial<ProjectItem>, index = 0): ProjectItem {
+export function sanitizeProject(input: LegacyNamed<ProjectItem>, index = 0): ProjectItem {
   return {
     id: cleanId(input.id),
     categoryId: str(input.categoryId, 64),
-    name: str(input.name, 80),
-    nameZh: str(input.nameZh, 80),
-    nameEn: str(input.nameEn, 80),
+    name: mergeLegacyName(input),
     summary: str(input.summary, 1000),
     summaryZh: str(input.summaryZh, 1000),
     summaryEn: str(input.summaryEn, 1000),
@@ -649,8 +660,8 @@ export function sanitizeProject(input: Partial<ProjectItem>, index = 0): Project
 export function sanitizeProjects(
   input:
     | {
-        categories?: Array<Partial<ProjectCategory> | null | undefined>;
-        items?: Array<Partial<ProjectItem> | null | undefined>;
+        categories?: Array<LegacyNamed<ProjectCategory> | null | undefined>;
+        items?: Array<LegacyNamed<ProjectItem> | null | undefined>;
       }
     | null
     | undefined,
