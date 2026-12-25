@@ -99,9 +99,9 @@ describe("settings defaults and legacy KV", () => {
     expect(pickLocalized("主", "  ", "English", "zh-CN", true)).toBe("English");
   });
 
-  it("drops an unknown project category id and an http logo", () => {
+  it("keeps a project from a legacy category list and drops an http logo", () => {
     const doc = sanitizeProjects({
-      categories: [{ id: "c1", name: "Apps", order: 1 }],
+      categories: [null, "bad", { id: "c1", name: "Apps", order: 1 }],
       items: [
         {
           id: "p1",
@@ -113,8 +113,10 @@ describe("settings defaults and legacy KV", () => {
         },
       ],
     });
-    expect(doc.categories).toHaveLength(1);
-    expect(doc.items[0]?.categoryId).toBe("");
+    expect(doc).not.toHaveProperty("categories");
+    expect(doc.items).toHaveLength(1);
+    expect(doc.items[0]).not.toHaveProperty("categoryId");
+    expect(doc.items[0]?.name).toBe("One");
     expect(doc.items[0]?.logo).toBe("");
     expect(doc.items[0]?.website).toBe("");
     expect(doc.items[0]?.github).toBe("https://github.com/acme/widget");

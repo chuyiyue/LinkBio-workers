@@ -36,13 +36,7 @@ export default async function EditProjectPage({
       <Flash message={flash} />
       <AdminSection>
         <form action={saveProjectAction}>
-          <ProjectFields
-            csrf={csrf}
-            t={t}
-            item={item}
-            categories={doc.categories}
-            submitLabel={t("admin.projects.save")}
-          />
+          <ProjectFields csrf={csrf} t={t} item={item} submitLabel={t("admin.projects.save")} />
         </form>
       </AdminSection>
     </>

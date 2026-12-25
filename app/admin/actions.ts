@@ -479,78 +479,6 @@ export async function saveAdvancedAction(formData: FormData) {
   await flashRedirect("/admin/advanced", flashOk(t("admin.advanced.saved")));
 }
 
-export async function saveCategoryAction(formData: FormData) {
-  const id = String(formData.get("id") || "").trim();
-  const failPath = id ? `/admin/projects/categories/${encodeURIComponent(id)}` : "/admin/projects/categories/new";
-  await requireWrite(formData, failPath);
-  const t = await tSite();
-  const store = await getStore();
-  const doc = await store.getProjects();
-  const name = String(formData.get("name") || "");
-  if (!name.trim()) {
-    await flashRedirect(failPath, flashErr(t("admin.projects.nameRequired")));
-  }
-  if (!id) {
-    const order = doc.categories.reduce((max, cat) => Math.max(max, cat.order), -1) + 1;
-    doc.categories.push({
-      id: crypto.randomUUID(),
-      name,
-      order,
-    });
-  } else {
-    const idx = doc.categories.findIndex((cat) => cat.id === id);
-    if (idx < 0) await flashRedirect("/admin/projects", flashErr(t("admin.projects.categoryNotFound")));
-    const prev = doc.categories[idx]!;
-    doc.categories[idx] = { ...prev, name };
-  }
-  await store.setProjects(doc);
-  revalidatePublic();
-  await scheduleBackup(store);
-  await flashRedirect(
-    "/admin/projects",
-    flashOk(id ? t("admin.projects.categorySaved") : t("admin.projects.categoryAdded")),
-  );
-}
-
-export async function deleteCategoryAction(formData: FormData) {
-  await requireWrite(formData, "/admin/projects");
-  const t = await tSite();
-  const id = String(formData.get("id") || "");
-  const store = await getStore();
-  const doc = await store.getProjects();
-  const categories = doc.categories
-    .filter((cat) => cat.id !== id)
-    .map((cat, index) => ({ ...cat, order: index }));
-  const items = doc.items.filter((item) => item.categoryId !== id);
-  await store.setProjects({ categories, items });
-  revalidatePublic();
-  await scheduleBackup(store);
-  await flashRedirect("/admin/projects", flashOk(t("admin.projects.categoryDeleted")));
-}
-
-export async function reorderCategoryAction(formData: FormData) {
-  await requireWrite(formData, "/admin/projects");
-  const t = await tSite();
-  const id = String(formData.get("id") || "");
-  const dir = Number(formData.get("dir") || 0);
-  const store = await getStore();
-  const doc = await store.getProjects();
-  const categories = [...doc.categories].sort((a, b) => a.order - b.order);
-  const idx = categories.findIndex((cat) => cat.id === id);
-  const swap = idx + dir;
-  if (idx < 0 || swap < 0 || swap >= categories.length) redirect("/admin/projects");
-  const tmp = categories[idx]!;
-  categories[idx] = categories[swap]!;
-  categories[swap] = tmp;
-  await store.setProjects({
-    ...doc,
-    categories: categories.map((cat, index) => ({ ...cat, order: index })),
-  });
-  revalidatePublic();
-  await scheduleBackup(store);
-  await flashRedirect("/admin/projects", flashOk(t("admin.projects.reordered")));
-}
-
 export async function saveProjectAction(formData: FormData) {
   const id = String(formData.get("id") || "").trim();
   const failPath = id ? `/admin/projects/${encodeURIComponent(id)}` : "/admin/projects/new";
@@ -558,13 +486,6 @@ export async function saveProjectAction(formData: FormData) {
   const t = await tSite();
   const store = await getStore();
   const doc = await store.getProjects();
-  if (!doc.categories.length) {
-    await flashRedirect("/admin/projects", flashErr(t("admin.projects.needCategory")));
-  }
-  const categoryId = String(formData.get("categoryId") || "");
-  if (!doc.categories.some((cat) => cat.id === categoryId)) {
-    await flashRedirect(failPath, flashErr(t("admin.projects.categoryNotFound")));
-  }
   const name = String(formData.get("name") || "");
   if (!name.trim()) {
     await flashRedirect(failPath, flashErr(t("admin.projects.nameRequired")));
@@ -583,11 +504,9 @@ export async function saveProjectAction(formData: FormData) {
     translateFailed = filled.status === "failed";
   }
   if (!id) {
-    const siblings = doc.items.filter((item) => item.categoryId === categoryId);
-    const order = siblings.reduce((max, item) => Math.max(max, item.order), -1) + 1;
+    const order = doc.items.reduce((max, item) => Math.max(max, item.order), -1) + 1;
     doc.items.push({
       id: crypto.randomUUID(),
-      categoryId,
       name,
       summary: "",
       summaryZh,
@@ -604,7 +523,6 @@ export async function saveProjectAction(formData: FormData) {
     const prev = doc.items[idx]!;
     doc.items[idx] = {
       ...prev,
-      categoryId,
       name,
       summary: "",
       summaryZh,
@@ -613,7 +531,6 @@ export async function saveProjectAction(formData: FormData) {
       website: String(formData.get("website") || ""),
       github: String(formData.get("github") || ""),
       enabled: formData.get("enabled") === "1",
-      order: prev.categoryId === categoryId ? prev.order : doc.items.filter((item) => item.categoryId === categoryId).reduce((max, item) => Math.max(max, item.order), -1) + 1,
     };
   }
   await store.setProjects(doc);
@@ -660,25 +577,15 @@ export async function reorderProjectAction(formData: FormData) {
   const dir = Number(formData.get("dir") || 0);
   const store = await getStore();
   const doc = await store.getProjects();
-  const current = doc.items.find((item) => item.id === id);
-  if (!current) redirect("/admin/projects");
-  const siblings = doc.items
-    .filter((item) => item.categoryId === current.categoryId)
-    .sort((a, b) => a.order - b.order);
-  const idx = siblings.findIndex((item) => item.id === id);
+  const items = [...doc.items].sort((a, b) => a.order - b.order);
+  const idx = items.findIndex((item) => item.id === id);
   const swap = idx + dir;
-  if (idx < 0 || swap < 0 || swap >= siblings.length) redirect("/admin/projects");
-  const moving = siblings[idx]!;
-  const other = siblings[swap]!;
-  const orderA = moving.order;
-  const orderB = other.order;
+  if (idx < 0 || swap < 0 || swap >= items.length) redirect("/admin/projects");
+  const moving = items[idx]!;
+  items[idx] = items[swap]!;
+  items[swap] = moving;
   await store.setProjects({
-    ...doc,
-    items: doc.items.map((item) => {
-      if (item.id === moving.id) return { ...item, order: orderB };
-      if (item.id === other.id) return { ...item, order: orderA };
-      return item;
-    }),
+    items: items.map((item, index) => ({ ...item, order: index })),
   });
   revalidatePublic();
   await scheduleBackup(store);

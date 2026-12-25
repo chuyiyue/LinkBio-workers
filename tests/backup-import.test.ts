@@ -74,11 +74,9 @@ describe("backup credential merge", () => {
 });
 
 const projectsDoc = (): ProjectsDoc => ({
-  categories: [{ id: "cat-apps", name: "应用", order: 0 }],
   items: [
     {
       id: "proj-1",
-      categoryId: "cat-apps",
       name: "小部件",
       summary: "",
       summaryZh: "一个小部件",
@@ -91,6 +89,17 @@ const projectsDoc = (): ProjectsDoc => ({
     },
   ],
 });
+
+function expectNoCategoryFields(projects: ProjectsDoc | undefined): void {
+  expect(projects).toBeTruthy();
+  expect(projects).not.toHaveProperty("categories");
+  const raw = JSON.stringify(projects);
+  expect(raw).not.toContain("categoryId");
+  expect(raw).not.toContain("categories");
+  for (const item of projects?.items ?? []) {
+    expect(item).not.toHaveProperty("categoryId");
+  }
+}
 
 describe("backup round-trip with projects and advanced fields", () => {
   it("exports and imports projects, long bio, social links, and advanced settings", async () => {
@@ -132,7 +141,7 @@ describe("backup round-trip with projects and advanced fields", () => {
     const exported = await source.exportBackup({ includeAnalytics: false });
     expect(exported.version).toBe(1);
     expect(exported.projects?.items[0]?.name).toBe("小部件");
-    expect(exported.projects?.categories[0]?.name).toBe("应用");
+    expectNoCategoryFields(exported.projects);
     expect(JSON.stringify(exported.projects)).not.toContain("nameZh");
     expect(JSON.stringify(exported.projects)).not.toContain("nameEn");
     expect(exported.projects?.items[0]?.summaryZh).toBe("一个小部件");
@@ -197,7 +206,7 @@ describe("backup round-trip with projects and advanced fields", () => {
   });
 });
 
-describe("single project and category names", () => {
+describe("single project names", () => {
   it("prefers a non-empty Chinese name, then English, then the existing name", () => {
     expect(mergeLegacyName({ name: "Primary", nameZh: "中文", nameEn: "English" })).toBe("中文");
     expect(mergeLegacyName({ name: "Primary", nameZh: "  ", nameEn: "English" })).toBe("English");
@@ -234,11 +243,8 @@ describe("single project and category names", () => {
       }),
     );
     const doc = await createStore(kv.asNamespace()).getProjects();
-    expect(doc.categories.map((cat) => cat.name)).toEqual(["应用", "Tools EN", "Keep Me"]);
-    for (const cat of doc.categories) {
-      expect(cat).not.toHaveProperty("nameZh");
-      expect(cat).not.toHaveProperty("nameEn");
-    }
+    expectNoCategoryFields(doc);
+    expect(doc.items).toHaveLength(1);
     expect(doc.items[0]).toMatchObject({
       name: "小部件",
       summary: "",
@@ -307,10 +313,7 @@ describe("single project and category names", () => {
     const result = await applyBackupJson(store, JSON.stringify(legacy));
     expect(result.ok).toBe(true);
     const stored = await store.getProjects();
-    expect(stored.categories.map((cat) => ({ id: cat.id, name: cat.name }))).toEqual([
-      { id: "cat-apps", name: "应用" },
-      { id: "cat-blank", name: "Kept" },
-    ]);
+    expectNoCategoryFields(stored);
     expect(stored.items.map((item) => item.name)).toEqual(["小部件", "English Only"]);
     expect(stored.items[0]).toMatchObject({ summary: "", summaryZh: "一个小部件", summaryEn: "A widget" });
     expect(stored.items[1]).toMatchObject({ summary: "", summaryZh: "", summaryEn: "English summary" });
@@ -323,18 +326,64 @@ describe("single project and category names", () => {
     const raw = JSON.stringify(exported.projects);
     expect(raw).not.toContain("nameZh");
     expect(raw).not.toContain("nameEn");
-    expect(exported.projects?.categories[0]?.name).toBe("应用");
+    expectNoCategoryFields(exported.projects);
     expect(exported.projects?.items[0]?.name).toBe("小部件");
     expect(exported.projects?.items[0]?.summaryZh).toBe("一个小部件");
     expect(exported.projects?.items[0]?.summaryEn).toBe("A widget");
-    for (const cat of exported.projects?.categories ?? []) {
-      expect(Object.keys(cat)).toEqual(["id", "name", "order"]);
-    }
     for (const item of exported.projects?.items ?? []) {
       expect(item).not.toHaveProperty("nameZh");
       expect(item).not.toHaveProperty("nameEn");
       expect(item).toHaveProperty("summaryZh");
       expect(item).toHaveProperty("summaryEn");
     }
+  });
+});
+
+describe("retired project categories", () => {
+  it("imports an old categorized backup without dropping projects and exports no category fields", async () => {
+    const kv = new FakeKv();
+    const store = createStore(kv.asNamespace());
+    const legacy = {
+      version: 1,
+      exportedAt: "2026-06-01T00:00:00.000Z",
+      profile: { ...DEFAULT_PROFILE, name: "Ada" },
+      links: [],
+      settings: { ...DEFAULT_SETTINGS, theme: "minimal" },
+      projects: {
+        categories: [
+          { id: "late", name: "Later", order: 2 },
+          null,
+          { id: "early", name: "Early", nameZh: "早期", nameEn: "Early", order: 0 },
+          { id: "mid", name: "Mid", order: 1 },
+        ],
+        items: [
+          { id: "b", categoryId: "mid", name: "Beta", nameZh: "乙", order: 0, enabled: true, summaryZh: "中", summaryEn: "EN" },
+          { id: "a2", categoryId: "early", name: "Alpha 2", order: 1, enabled: true },
+          { id: "a1", categoryId: "early", name: "Alpha 1", order: 0, enabled: false },
+          { id: "z", categoryId: "gone", name: "Loose", order: 5, enabled: true },
+          { id: "c", categoryId: "late", name: "Gamma", order: 0, enabled: true },
+        ],
+      },
+    };
+
+    const result = await applyBackupJson(store, JSON.stringify(legacy));
+    expect(result.ok).toBe(true);
+    const stored = await store.getProjects();
+    expect(stored.items.map((item) => item.id)).toEqual(["a1", "a2", "b", "c", "z"]);
+    expect(stored.items.map((item) => item.name)).toEqual(["Alpha 1", "Alpha 2", "乙", "Gamma", "Loose"]);
+    expect(stored.items.map((item) => item.order)).toEqual([0, 1, 2, 3, 4]);
+    expect(stored.items.find((item) => item.id === "a1")?.enabled).toBe(false);
+    expect(stored.items.find((item) => item.id === "b")).toMatchObject({ summaryZh: "中", summaryEn: "EN" });
+    expectNoCategoryFields(stored);
+
+    const written = kv.entries.get(KV_KEYS.PROJECTS)?.value ?? "";
+    expect(written).not.toContain("categoryId");
+    expect(written).not.toContain("categories");
+    expect(written).not.toContain("nameZh");
+
+    const exported = await store.exportBackup({ includeAnalytics: false });
+    expectNoCategoryFields(exported.projects);
+    expect(exported.projects?.items).toHaveLength(5);
+    expect(exported.projects?.items.map((item) => item.name)).toEqual(["Alpha 1", "Alpha 2", "乙", "Gamma", "Loose"]);
   });
 });

@@ -804,17 +804,8 @@
 }
 
 .theme-projects {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
   width: 100%;
-}
-
-.theme-project-heading {
-  margin-bottom: 0.75rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: hsl(var(--foreground));
+  min-width: 0;
 }
 
 .theme-project-grid {

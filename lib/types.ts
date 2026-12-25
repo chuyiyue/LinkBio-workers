@@ -74,7 +74,7 @@ export interface AdvancedFeatures {
   social: boolean;
   /**
    * Use optional zh/en copies of the long bio and project summaries.
-   * Project and category names are a single field and ignore this switch.
+   * Project names are a single field and ignore this switch.
    */
   bilingual: boolean;
   /** Apply `settings.font` instead of the system font */
@@ -135,16 +135,10 @@ export interface SiteData {
  * readers fold those into `name` and do not keep the pair.
  * Summaries are `summaryZh` / `summaryEn`. A retired `summary` is folded into one
  * side when both are empty, then omitted from new saves and exports.
+ * `categoryId` on older items is ignored. Readers keep the item and drop the field.
  */
-export interface ProjectCategory {
-  id: string;
-  name: string;
-  order: number;
-}
-
 export interface ProjectItem {
   id: string;
-  categoryId: string;
   name: string;
   summary: string;
   summaryZh: string;
@@ -158,8 +152,13 @@ export interface ProjectItem {
   order: number;
 }
 
+/**
+ * Project cards in display order.
+ * Older rows and backups may include `categories` plus per-item `categoryId`.
+ * Readers keep every item, fold the old grouped sequence into `order`, and drop
+ * those fields. New saves and exports omit them.
+ */
 export interface ProjectsDoc {
-  categories: ProjectCategory[];
   items: ProjectItem[];
 }
 
@@ -243,7 +242,7 @@ export const KV_KEYS = {
   BACKUP_CONFIG: "backup:config",
   /** Last backup attempt status */
   BACKUP_STATE: "backup:state",
-  /** Project categories + cards */
+  /** Project cards */
   PROJECTS: "projects",
 } as const;
 
@@ -270,7 +269,6 @@ export const DEFAULT_FEATURES: AdvancedFeatures = {
 };
 
 export const DEFAULT_PROJECTS: ProjectsDoc = {
-  categories: [],
   items: [],
 };
 

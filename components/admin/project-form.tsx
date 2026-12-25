@@ -1,24 +1,21 @@
 import { LinkButton } from "@/components/base/button";
 import { Input, InputArea } from "@/components/base/field";
-import { AdminSelect } from "@/components/admin/admin-select";
 import { SubmitButton } from "@/components/base/submit-button";
 import { SwitchField } from "@/components/base/switch";
 import { InfoTip } from "@/components/admin/info-tip";
 import { CSRF_FIELD } from "@/lib/security";
-import type { ProjectCategory, ProjectItem } from "@/lib/types";
+import type { ProjectItem } from "@/lib/types";
 import type { TranslateFn } from "@/lib/i18n";
 
 export function ProjectFields({
   csrf,
   t,
   item,
-  categories,
   submitLabel,
 }: {
   csrf: string;
   t: TranslateFn;
   item?: ProjectItem;
-  categories: ProjectCategory[];
   submitLabel: string;
 }) {
   return (
@@ -43,13 +40,6 @@ export function ProjectFields({
           <InputArea id="summaryEn" name="summaryEn" label={t("admin.projects.summaryEn")} defaultValue={item?.summaryEn ?? ""} maxLength={1000} rows={4} />
         </div>
       </div>
-      <AdminSelect
-        id="categoryId"
-        name="categoryId"
-        label={t("admin.projects.category")}
-        defaultValue={item?.categoryId || categories[0]?.id}
-        options={categories.map((cat) => ({ value: cat.id, label: cat.name || t("admin.stats.empty") }))}
-      />
       <Input id="logo" name="logo" type="url" label={t("admin.projects.logo")} defaultValue={item?.logo ?? ""} maxLength={2000} placeholder="https://" />
       <div className="grid gap-4 sm:grid-cols-2">
         <Input id="website" name="website" type="url" label={t("admin.projects.website")} defaultValue={item?.website ?? ""} maxLength={2000} placeholder="https://" />
@@ -58,41 +48,6 @@ export function ProjectFields({
       <SwitchField name="enabled" defaultChecked={item ? item.enabled : true}>
         {t("admin.projects.enabled")}
       </SwitchField>
-      <div className="admin-form-actions">
-        <SubmitButton type="submit" variant="primary" pendingLabel={t("admin.common.saving")}>
-          {submitLabel}
-        </SubmitButton>
-        <LinkButton href="/admin/projects" variant="outline" size="md">
-          {t("admin.projects.back")}
-        </LinkButton>
-      </div>
-    </div>
-  );
-}
-
-export function CategoryFields({
-  csrf,
-  t,
-  item,
-  submitLabel,
-}: {
-  csrf: string;
-  t: TranslateFn;
-  item?: ProjectCategory;
-  submitLabel: string;
-}) {
-  return (
-    <div className="space-y-4">
-      <input type="hidden" name={CSRF_FIELD} value={csrf} />
-      {item ? <input type="hidden" name="id" value={item.id} /> : null}
-      <Input
-        id="name"
-        name="name"
-        label={t("admin.projects.categoryName")}
-        defaultValue={item?.name ?? ""}
-        required
-        maxLength={80}
-      />
       <div className="admin-form-actions">
         <SubmitButton type="submit" variant="primary" pendingLabel={t("admin.common.saving")}>
           {submitLabel}

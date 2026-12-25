@@ -143,7 +143,7 @@ export async function PublicFrame({ page }: { page: "home" | "projects" }) {
               </div>
             ) : (
               <ProjectBoard
-                doc={projects || { categories: [], items: [] }}
+                doc={projects || { items: [] }}
                 metas={metas}
                 locale={locale}
                 bilingual={bilingual}
@@ -153,7 +153,6 @@ export async function PublicFrame({ page }: { page: "home" | "projects" }) {
                   github: t("public.projects.github"),
                   deprecated: t("public.projects.deprecated"),
                   stars: t("public.projects.stars"),
-                  uncategorized: t("admin.projects.uncategorized"),
                 }}
               />
             )}

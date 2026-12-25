@@ -21,7 +21,6 @@ import {
   type LinkItem,
   type Locale,
   type Profile,
-  type ProjectCategory,
   type ProjectItem,
   type ProjectsDoc,
   type Settings,
@@ -81,8 +80,8 @@ export class BioStore {
   }
 
   async getProjects(): Promise<ProjectsDoc> {
-    const raw = await this.getJson<Partial<ProjectsDoc>>(KV_KEYS.PROJECTS);
-    if (!raw) return { categories: [], items: [] };
+    const raw = await this.getJson<LegacyProjectsInput>(KV_KEYS.PROJECTS);
+    if (!raw) return { items: [] };
     return sanitizeProjects(raw);
   }
 
@@ -219,10 +218,7 @@ export class BioStore {
   async importAll(
     data: Partial<SiteData> & {
       backup?: Partial<BackupConfig>;
-      projects?: {
-        categories?: Array<LegacyNamed<ProjectCategory> | null | undefined>;
-        items?: Array<LegacyNamed<ProjectItem> | null | undefined>;
-      };
+      projects?: LegacyProjectsInput;
       version?: number;
     },
   ): Promise<void> {
@@ -492,13 +488,13 @@ function profileWithoutPrimary(profile: Profile): Omit<Profile, "bioLong"> {
   return copy;
 }
 
-/** Drop the retired primary summary before KV writes and backup export. */
+/** Drop the retired summary and any category fields before KV writes and backup export. */
 export function projectsForStorage(doc: ProjectsDoc): ProjectsDoc {
   return {
-    categories: doc.categories,
     items: doc.items.map((item) => {
-      const copy = { ...item };
+      const copy = { ...item } as ProjectItem & { categoryId?: string };
       delete (copy as { summary?: string }).summary;
+      delete copy.categoryId;
       return copy;
     }),
   };
@@ -652,13 +648,11 @@ export function mergeLegacyName(input: LegacyNamed<{ name?: string }> | null | u
   return zh || en || name;
 }
 
-export function sanitizeCategory(input: LegacyNamed<ProjectCategory>, index = 0): ProjectCategory {
-  return {
-    id: cleanId(input.id),
-    name: mergeLegacyName(input),
-    order: typeof input.order === "number" && Number.isFinite(input.order) ? input.order : index,
-  };
-}
+/** Older KV rows and backups. Category fields are accepted and then discarded. */
+type LegacyProjectsInput = {
+  categories?: unknown;
+  items?: Array<LegacyNamed<ProjectItem> & { categoryId?: unknown } | null | undefined>;
+} | null | undefined;
 
 export function sanitizeProject(input: LegacyNamed<ProjectItem>, index = 0): ProjectItem {
   const summary = foldLegacyBody(
@@ -668,7 +662,6 @@ export function sanitizeProject(input: LegacyNamed<ProjectItem>, index = 0): Pro
   );
   return {
     id: cleanId(input.id),
-    categoryId: str(input.categoryId, 64),
     name: mergeLegacyName(input),
     summary: "",
     summaryZh: summary.zh,
@@ -681,29 +674,53 @@ export function sanitizeProject(input: LegacyNamed<ProjectItem>, index = 0): Pro
   };
 }
 
-export function sanitizeProjects(
-  input:
-    | {
-        categories?: Array<LegacyNamed<ProjectCategory> | null | undefined>;
-        items?: Array<LegacyNamed<ProjectItem> | null | undefined>;
-      }
-    | null
-    | undefined,
-): ProjectsDoc {
-  const categoriesIn = Array.isArray(input?.categories) ? input.categories : [];
-  const itemsIn = Array.isArray(input?.items) ? input.items : [];
-  const categories = categoriesIn
-    .map((item, index) => sanitizeCategory(item || {}, index))
+/**
+ * Keep every project. When a legacy `categories` list is present, `order` becomes
+ * the old on-screen sequence: category order, then item order inside it, then
+ * items whose category is missing. Category ids and the list itself are dropped.
+ */
+export function sanitizeProjects(input: LegacyProjectsInput): ProjectsDoc {
+  const src = input && typeof input === "object" ? input : {};
+  const itemsIn = Array.isArray(src.items) ? src.items : [];
+  const parsed = itemsIn.map((item, index) => {
+    const row = item || {};
+    return {
+      project: sanitizeProject(row, index),
+      categoryId: str(row.categoryId, 64),
+    };
+  });
+  if (!Array.isArray(src.categories) || src.categories.length === 0) {
+    return { items: parsed.map((row) => row.project).sort((a, b) => a.order - b.order) };
+  }
+
+  const categories = src.categories
+    .flatMap((cat, index) => {
+      if (!cat || typeof cat !== "object") return [];
+      const record = cat as { id?: unknown; order?: unknown };
+      const id = str(record.id, 64);
+      if (!id) return [];
+      const order = typeof record.order === "number" && Number.isFinite(record.order) ? record.order : index;
+      return [{ id, order }];
+    })
     .sort((a, b) => a.order - b.order);
-  const known = new Set(categories.map((c) => c.id));
-  const items = itemsIn
-    .map((item, index) => sanitizeProject(item || {}, index))
-    .map((item) => ({
-      ...item,
-      categoryId: known.has(item.categoryId) ? item.categoryId : "",
-    }))
-    .sort((a, b) => a.order - b.order);
-  return { categories, items };
+
+  const remaining = new Set(parsed);
+  const ordered: typeof parsed = [];
+  for (const cat of categories) {
+    const group = parsed
+      .filter((row) => remaining.has(row) && row.categoryId === cat.id)
+      .sort((a, b) => a.project.order - b.project.order);
+    for (const row of group) {
+      remaining.delete(row);
+      ordered.push(row);
+    }
+  }
+  const loose = parsed
+    .filter((row) => remaining.has(row))
+    .sort((a, b) => a.project.order - b.project.order);
+  return {
+    items: [...ordered, ...loose].map((row, index) => ({ ...row.project, order: index })),
+  };
 }
 
 export function sanitizeUrl(url: string): string {

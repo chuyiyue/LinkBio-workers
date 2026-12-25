@@ -17,8 +17,7 @@ export default async function NewProjectPage({
   searchParams: Promise<{ msg?: string }>;
 }) {
   if (!(await isAdminSession())) redirect("/admin/login");
-  const { store, t } = await getAdminUi();
-  const doc = await store.getProjects();
+  const { t } = await getAdminUi();
   const csrf = await getCsrfToken();
   const flash = await resolveAdminFlash((await searchParams).msg);
 
@@ -30,23 +29,9 @@ export default async function NewProjectPage({
       <AdminPageHeader title={t("admin.page.projectsNew")} />
       <Flash message={flash} />
       <AdminSection>
-        {doc.categories.length === 0 ? (
-          <p className="text-sm text-admin-muted">
-            {t("admin.projects.needCategory")}{" "}
-            <Link href="/admin/projects/categories/new" className="text-admin-link underline-offset-2 hover:underline">
-              {t("admin.projects.addCategory")}
-            </Link>
-          </p>
-        ) : (
-          <form action={saveProjectAction}>
-            <ProjectFields
-              csrf={csrf}
-              t={t}
-              categories={doc.categories}
-              submitLabel={t("admin.projects.add")}
-            />
-          </form>
-        )}
+        <form action={saveProjectAction}>
+          <ProjectFields csrf={csrf} t={t} submitLabel={t("admin.projects.add")} />
+        </form>
       </AdminSection>
     </>
   );
