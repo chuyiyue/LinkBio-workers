@@ -27,6 +27,7 @@ const PREVIEW: Record<string, { a: string; b: string; c: string }> = {
   qtcool: { a: "#007AFF", b: "#F7F1E3", c: "#1a1a1a" },
   xandroid: { a: "#1D9BF0", b: "#0f1419", c: "#FFFFFF" },
   firecrawl: { a: "#FF5A1F", b: "#050505", c: "#1a1a1a" },
+  tiktok: { a: "#25F4EE", b: "#FE2C55", c: "#010101" },
 };
 
 export default async function ThemePage({

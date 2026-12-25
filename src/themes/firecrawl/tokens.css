@@ -237,7 +237,7 @@
 /* ── Floating decorative badges ──────────────────────────────── */
 
 [data-theme-id="firecrawl"] .theme-page::before {
-  content: "✦ AI";
+  content: none;
   position: fixed;
   z-index: 1;
   pointer-events: none;
@@ -381,9 +381,8 @@
   margin-top: 0.25rem;
 }
 
-/* Status badge — "● Available for projects" */
 [data-theme-id="firecrawl"] .theme-username::before {
-  content: "● ";
+  content: none;
   color: #22c55e;
   font-size: 0.6rem;
   vertical-align: middle;
@@ -526,7 +525,7 @@
 }
 
 [data-theme-id="firecrawl"] a.theme-link:first-child::before {
-  content: "✦ Featured";
+  content: none;
   position: absolute;
   top: -0.5rem;
   right: 1rem;
@@ -576,7 +575,7 @@
 }
 
 [data-theme-id="firecrawl"] .theme-footer::after {
-  content: "< Powered by Edge Runtime />";
+  content: none;
   display: block;
   margin-top: 0.35rem;
   font-family: var(--theme-mono);

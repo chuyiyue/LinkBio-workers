@@ -5,12 +5,13 @@ export interface Profile {
   username: string;
   bio: string;
   avatar: string;
+  /** Circle keeps the original mask. Square uses a small radius. */
+  avatarShape: AvatarShape;
   location: string;
   email: string;
   /**
-   * Long intro markdown.
-   * `bioLong` is the primary field (used when bilingual content is off, and as fallback).
-   * `bioLongZh` / `bioLongEn` are optional copies. Empty falls back to the other language, then primary.
+   * Retired primary long intro. Readers fold it into `bioLongZh` or `bioLongEn`
+   * when both sides are empty, then drop it. New saves and exports omit it.
    */
   bioLong: string;
   bioLongZh: string;
@@ -43,6 +44,9 @@ export type FooterMode = "default" | "custom" | "auth_only" | "off";
 
 /** Color appearance: follow OS, or force light/dark */
 export type ColorMode = "system" | "light" | "dark";
+
+/** Public avatar mask. Missing or unknown values stay circular. */
+export type AvatarShape = "circle" | "square";
 
 /** Theme color mode: use theme's own palette, follow system accent, or use a custom color */
 export type ThemeColorMode = "default" | "system" | "custom";
@@ -129,8 +133,8 @@ export interface SiteData {
 /**
  * Names are one `name` string. Older rows may still store `nameZh` / `nameEn`;
  * readers fold those into `name` and do not keep the pair.
- * Summaries stay bilingual: `summary` is the primary, `summaryZh` / `summaryEn`
- * are optional copies used only while the bilingual switch is on.
+ * Summaries are `summaryZh` / `summaryEn`. A retired `summary` is folded into one
+ * side when both are empty, then omitted from new saves and exports.
  */
 export interface ProjectCategory {
   id: string;
@@ -248,6 +252,7 @@ export const DEFAULT_PROFILE: Profile = {
   username: "username",
   bio: "Write a short bio about yourself.",
   avatar: "",
+  avatarShape: "circle",
   location: "",
   email: "",
   bioLong: "",

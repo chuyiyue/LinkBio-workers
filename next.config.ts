@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
 
 export default nextConfig;
 
-// Bindings in local `next dev`
+// Local `next dev` only. Workers AI has no local simulator, so an unconditional
+// init opens a remote proxy and `next build` fails without CLOUDFLARE_API_TOKEN.
+// remoteBindings: false keeps KV on this machine and leaves AI unset until deploy.
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
-initOpenNextCloudflareForDev();
+if (process.env.NODE_ENV === "development") {
+  void initOpenNextCloudflareForDev({ remoteBindings: false });
+}

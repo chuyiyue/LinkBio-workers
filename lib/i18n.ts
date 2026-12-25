@@ -6,6 +6,7 @@ const en: Dict = {
   // Public
   "public.emptyLinks": "No links yet.",
   "public.metaDescription": "{siteName} — personal bio links",
+  "public.longBio": "Long intro",
   "public.linksNav": "Links",
   "public.footer.site": "{siteName}",
   "public.toolbar.color": "Color mode",
@@ -44,6 +45,9 @@ const en: Dict = {
   "admin.nav.close": "Close",
   "admin.nav.account": "Account",
   "admin.nav.appearance": "Appearance",
+  "admin.nav.day": "Day",
+  "admin.nav.night": "Night",
+  "admin.nav.auto": "Auto",
   "admin.page.overview": "Overview",
   "admin.page.profile": "Profile",
   "admin.page.links": "Links",
@@ -107,16 +111,20 @@ const en: Dict = {
   "admin.profile.username": "Username",
   "admin.profile.bio": "Bio",
   "admin.profile.avatar": "Avatar URL",
+  "admin.profile.avatarShape": "Avatar shape",
+  "admin.profile.avatarCircle": "Circle",
+  "admin.profile.avatarSquare": "Square",
   "admin.profile.location": "Location",
   "admin.profile.email": "Email",
   "admin.profile.save": "Save",
   "admin.profile.saved": "Profile saved.",
+  "admin.translate.failed": "Auto-translation did not run. The text you typed was saved.",
   "admin.profile.subtitle": "Name, avatar, and bio on the public page.",
   "admin.profile.longBio": "Long intro",
   "admin.profile.longBioPrimary": "Main text",
   "admin.profile.longBioZh": "Chinese",
   "admin.profile.longBioEn": "English",
-  "admin.profile.longBioHint": "Markdown for the home page. One language is enough. A blank language falls back to the other, then to the main text",
+  "admin.profile.longBioHint": "Markdown on the home page. Fill either language. On save, an empty side is translated. A failure keeps what you typed",
 
   // Links form
   "admin.links.title": "Links",
@@ -266,26 +274,27 @@ const en: Dict = {
 
   // Theme pack descriptions (admin theme picker; key = theme.desc.<id>)
   "theme.desc.aurora":
-    "Northern lights default — cool teal–indigo, multi-stop aurora glow, dreamy elevation",
+    "Aurora poster — centered large avatar, cool glow, single column of soft pills",
   "theme.desc.base":
-    "Northern lights default — cool teal–indigo, multi-stop aurora glow, dreamy elevation",
+    "Aurora poster — centered large avatar, cool glow, single column of soft pills",
   "theme.desc.minimal":
-    "Ultra-minimal — near-square corners, no shadows/borders, monochrome ink, tight spacing",
+    "Ultra-minimal — near-square corners, no shadows/borders, monochrome ink, tight centered column",
   "theme.desc.anthropic":
-    "Editorial paper — oat page, ivory notes, clay accent, serif type, thick ink, no shadow",
+    "Editorial paper — small avatar beside the name, left-aligned serif, note-like links",
   "theme.desc.nodeseek":
-    "Tech-forum rows — cool-gray grid, solid cards, teal accent bar on every link, CJK fonts",
+    "Forum thread — author row with a small avatar, left-aligned, link rows with a teal bar",
   "theme.desc.qtcool":
-    "Neo-brutal stickers — cream grid, 3px ink, hard 5–8px offset shadow, yellow/orange pops",
+    "Sticker journal — paper ground, tilted white-edged stickers, long intro as a taped note",
   "theme.desc.liquid-glass":
-    "Liquid glass — high blur, translucent panels, top highlights, cool cyan-blue, fluid hover",
+    "Liquid glass — centered avatar, frosted panels, links as a wrapping row of capsules",
   "theme.desc.xandroid":
-    "X Android rewrite vibe: solid white/black, neutral gray, #1D9BF0 accent only, ~14px radius, timeline link rows",
+    "X profile — banner, avatar overlapping its lower left, name and @handle, timeline link rows",
   "theme.desc.md3":
-    "Material 3 baseline — purple #6750A4, tonal surfaces, Roboto, 12/16/24 shape, filled first CTA",
-  
+    "Material profile — centered avatar, tonal surfaces, link buttons in two columns on a wide screen",
   "theme.desc.firecrawl":
-    "Futuristic AI SaaS personal page — near-black canvas, 40px grid, orange glow orb, glass feature cards, terminal footer",
+    "AI product page — centered hero, grid canvas, link cards in two columns",
+  "theme.desc.tiktok":
+    "TikTok profile — centered avatar and @handle, cyan/red split, capsule links. Light mode stays readable",
 
   "admin.advanced.subtitle": "Extra abilities on the public page",
   "admin.advanced.mode": "Advanced mode",
@@ -301,7 +310,7 @@ const en: Dict = {
   "admin.advanced.social": "Social icons",
   "admin.advanced.socialHint": "Links marked as social move under the avatar and leave the list",
   "admin.advanced.bilingual": "Two languages",
-  "admin.advanced.bilingualHint": "Chinese and English fields. A blank language falls back to the other, then to the main field. Off uses only the main field",
+  "admin.advanced.bilingualHint": "On: visitors see Chinese or English for their language, and a blank side falls back to the other. Off: Chinese first, then English",
   "admin.advanced.font": "Font",
   "admin.advanced.fontHint": "Applies the chosen typeface on the public page. System keeps the current look. Missing characters use the device font",
   "admin.advanced.fontChoice": "Typeface",
@@ -322,6 +331,7 @@ const en: Dict = {
   "admin.projects.hiddenHint": "The public projects page stays hidden until advanced mode and the projects switch are both on",
   "admin.projects.name": "Name",
   "admin.projects.summary": "Summary",
+  "admin.projects.summaryHint": "Chinese and English. On save, an empty side is translated. A failure keeps what you typed",
   "admin.projects.summaryZh": "Chinese summary",
   "admin.projects.summaryEn": "English summary",
   "admin.projects.logo": "Logo URL",
@@ -355,6 +365,7 @@ const en: Dict = {
 const zhCN: Dict = {
   "public.emptyLinks": "暂无链接",
   "public.metaDescription": "{siteName} — 个人主页链接",
+  "public.longBio": "长介绍",
   "public.linksNav": "链接",
   "public.footer.site": "{siteName}",
   "public.toolbar.color": "颜色模式",
@@ -392,6 +403,9 @@ const zhCN: Dict = {
   "admin.nav.close": "关闭",
   "admin.nav.account": "账号",
   "admin.nav.appearance": "外观",
+  "admin.nav.day": "日间",
+  "admin.nav.night": "夜间",
+  "admin.nav.auto": "自动",
   "admin.page.overview": "概览",
   "admin.page.profile": "资料",
   "admin.page.links": "链接",
@@ -452,16 +466,20 @@ const zhCN: Dict = {
   "admin.profile.username": "用户名",
   "admin.profile.bio": "简介",
   "admin.profile.avatar": "头像 URL",
+  "admin.profile.avatarShape": "头像形状",
+  "admin.profile.avatarCircle": "圆形",
+  "admin.profile.avatarSquare": "方形",
   "admin.profile.location": "位置",
   "admin.profile.email": "邮箱",
   "admin.profile.save": "保存",
   "admin.profile.saved": "资料已保存。",
+  "admin.translate.failed": "自动翻译没有完成，已保存你填写的原文。",
   "admin.profile.subtitle": "前台展示的名称、头像和简介。",
   "admin.profile.longBio": "长介绍",
   "admin.profile.longBioPrimary": "主文本",
   "admin.profile.longBioZh": "中文",
   "admin.profile.longBioEn": "英文",
-  "admin.profile.longBioHint": "首页上的 Markdown。填一种语言即可，空着的语言会回退到另一种，再回退到主文本",
+  "admin.profile.longBioHint": "首页上的 Markdown。填一种语言即可。保存时会翻译补齐空的一侧，失败则保留原文",
 
   "admin.links.title": "链接",
   "admin.links.subtitle": "一行一条前台链接。点进去编辑。",
@@ -610,19 +628,17 @@ const zhCN: Dict = {
 
   "admin.error.csrf": "CSRF 校验失败，请刷新后重试。",
 
-  "theme.desc.aurora": "极光默认：冷青–靛紫、多层径向极光、梦幻阴影",
-  "theme.desc.base": "极光默认：冷青–靛紫、多层径向极光、梦幻阴影",
-  "theme.desc.minimal": "极致极简：近直角、无阴影无描边、单色墨、紧凑间距",
-  "theme.desc.anthropic": "编辑纸质感：燕麦页、象牙便签、黏土强调、衬线、厚描边无阴影",
-  "theme.desc.nodeseek": "技术论坛行：冷灰网格、实色卡、每行左侧青绿 accent bar、中文字体",
-  "theme.desc.qtcool": "新粗野贴纸：奶油网格、3px 描边、硬偏移 5–8px、黄橙点缀",
-  "theme.desc.liquid-glass": "液态玻璃：高 blur、半透明面板、顶高光、冷青蓝、液面 hover",
-  "theme.desc.xandroid":
-    "X Android 重写气质：实色白/纯黑、中性灰、#1D9BF0 仅强调、约 14px 圆角、时间线链接列表",
-  "theme.desc.md3": "Material 3：紫 #6750A4、tonal 表面、Roboto、12/16/24、首链 filled",
-  
-  "theme.desc.firecrawl":
-    "未来 AI SaaS 个人主页：近黑画布、40px 网格、橙色光晕、毛玻璃功能卡片、终端风格页脚",
+  "theme.desc.aurora": "极光海报：大头像居中、冷色光晕、单列圆角链接",
+  "theme.desc.base": "极光海报：大头像居中、冷色光晕、单列圆角链接",
+  "theme.desc.minimal": "极致极简：近直角、无阴影无描边、单色墨、居中紧凑单列",
+  "theme.desc.anthropic": "编辑纸页：小头像挨着名字、左对齐衬线、便签式链接",
+  "theme.desc.nodeseek": "论坛帖：作者行小头像、左对齐、链接行左侧青绿条",
+  "theme.desc.qtcool": "手账贴纸：纸面、白边微转的贴纸、长介绍是胶带便利贴",
+  "theme.desc.liquid-glass": "液态玻璃：头像居中、磨砂面板、链接折成一行胶囊",
+  "theme.desc.xandroid": "X 主页：顶部横幅、头像压在横幅左下、名字和 @、时间线链接",
+  "theme.desc.md3": "Material 资料页：头像居中、色调表面、宽屏链接两列",
+  "theme.desc.firecrawl": "AI 产品页：居中主视觉、网格底、链接卡片两列",
+  "theme.desc.tiktok": "TikTok 主页：头像和 @ 居中、青红错位、胶囊链接。日间也可读",
 
   "admin.advanced.subtitle": "前台的额外能力",
   "admin.advanced.mode": "高级模式",
@@ -638,7 +654,7 @@ const zhCN: Dict = {
   "admin.advanced.social": "社交图标",
   "admin.advanced.socialHint": "标成社交图标的链接会移到头像下方，不再出现在列表里",
   "admin.advanced.bilingual": "中英双语",
-  "admin.advanced.bilingualHint": "可填中文和英文。空着的语言会回退到另一种，再回退到主字段。关闭后只用主字段",
+  "admin.advanced.bilingualHint": "打开后按访客语言显示中文或英文，空的一侧回退到另一侧。关闭后优先中文，没有中文再用英文",
   "admin.advanced.font": "字体",
   "admin.advanced.fontHint": "在前台使用所选字体。系统字体保持现在的样子。缺字用设备字体",
   "admin.advanced.fontChoice": "字体",
@@ -659,6 +675,7 @@ const zhCN: Dict = {
   "admin.projects.hiddenHint": "要同时打开高级模式和项目页，前台项目页才会出现",
   "admin.projects.name": "名称",
   "admin.projects.summary": "介绍",
+  "admin.projects.summaryHint": "中文和英文。保存时会翻译补齐空的一侧，失败则保留原文",
   "admin.projects.summaryZh": "中文介绍",
   "admin.projects.summaryEn": "英文介绍",
   "admin.projects.logo": "标志图片地址",

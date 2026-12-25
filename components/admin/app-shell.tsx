@@ -20,24 +20,8 @@ import {
   X,
 } from "lucide-react";
 import { logoutAction } from "@/app/admin/actions";
-import {
-  MenuGroup,
-  MenuItem,
-  MenuLabel,
-  MenuPopup,
-  MenuPortal,
-  MenuPositioner,
-  MenuRoot,
-  MenuSeparator,
-  MenuTrigger,
-} from "@/components/base/menu";
 import { CSRF_FIELD } from "@/lib/security";
-import {
-  COLOR_COOKIE,
-  COLOR_STORAGE_KEY,
-  LOCALE_COOKIE,
-  type LocalePref,
-} from "@/lib/prefs";
+import { COLOR_COOKIE, COLOR_STORAGE_KEY } from "@/lib/prefs";
 import type { ColorMode } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -54,14 +38,9 @@ export type AdminShellLabels = {
   menu: string;
   close: string;
   appearance: string;
-  color: string;
-  system: string;
-  light: string;
-  dark: string;
-  locale: string;
+  day: string;
+  night: string;
   auto: string;
-  zh: string;
-  en: string;
 };
 
 const YEAR = 31536000;
@@ -82,6 +61,12 @@ function setCookie(name: string, value: string) {
   if (secure) s += "; Secure";
   document.cookie = s;
 }
+
+const COLOR_SEGMENTS = [
+  { value: "light", icon: Sun, labelKey: "day" },
+  { value: "dark", icon: Moon, labelKey: "night" },
+  { value: "system", icon: Monitor, labelKey: "auto" },
+] as const;
 
 function applyColor(mode: ColorMode) {
   document.documentElement.setAttribute("data-theme", mode);
@@ -113,21 +98,24 @@ export function AdminAppShell({
   siteName,
   csrf,
   colorMode,
-  localePref,
   labels,
 }: {
   children: React.ReactNode;
   siteName: string;
   csrf: string;
   colorMode: ColorMode;
-  localePref: LocalePref;
   labels: AdminShellLabels;
 }) {
   const pathname = usePathname() || "/admin";
   const isLogin = pathname.startsWith("/admin/login");
   const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<ColorMode>(colorMode);
   const logoutRef = useRef<HTMLFormElement>(null);
   const router = useRouter();
+
+  useEffect(() => {
+    setMode(colorMode);
+  }, [colorMode]);
 
   useEffect(() => {
     setOpen(false);
@@ -146,11 +134,11 @@ export function AdminAppShell({
     return <div className="admin-login-frame">{children}</div>;
   }
 
-  const colorLabel =
-    colorMode === "light" ? labels.light : colorMode === "dark" ? labels.dark : labels.system;
-  const localeLabel =
-    localePref === "zh-CN" ? labels.zh : localePref === "en" ? labels.en : labels.auto;
-  const ColorIcon = colorMode === "light" ? Sun : colorMode === "dark" ? Moon : Monitor;
+  function chooseColor(next: ColorMode) {
+    setMode(next);
+    applyColor(next);
+    router.refresh();
+  }
 
   return (
     <div className="admin-app">
@@ -198,85 +186,45 @@ export function AdminAppShell({
         </nav>
 
         <div className="admin-sidebar-foot">
-          <Link href="/" target="_blank" rel="noopener noreferrer" className="admin-sidebar-link">
+          <Link href="/" target="_blank" rel="noopener noreferrer" className="admin-sidebar-link" data-sidebar-row="public">
             <ExternalLink className="size-4 shrink-0" />
-            <span>{labels.publicSite}</span>
+            <span className="truncate">{labels.publicSite}</span>
           </Link>
 
-          <MenuRoot>
-            <MenuTrigger
-              render={
-                <button type="button" className="admin-sidebar-link admin-sidebar-account" />
-              }
-            >
-              <ColorIcon className="size-4 shrink-0" />
-              <span className="min-w-0 truncate">
-                {labels.appearance}
-                <span className="mt-0.5 block text-[11px] font-normal text-admin-muted">
-                  {colorLabel} · {localeLabel}
-                </span>
-              </span>
-            </MenuTrigger>
-            <MenuPortal>
-              <MenuPositioner side="top" align="start" sideOffset={8}>
-                <MenuPopup>
-                  <MenuGroup>
-                    <MenuLabel>{labels.color}</MenuLabel>
-                    <MenuSeparator className="my-1 h-px bg-admin-line" />
-                    {(
-                      [
-                        ["system", labels.system],
-                        ["light", labels.light],
-                        ["dark", labels.dark],
-                      ] as const
-                    ).map(([value, label]) => (
-                      <MenuItem
-                        key={value}
-                        className={cn(colorMode === value && "font-semibold")}
-                        onClick={() => {
-                          applyColor(value);
-                          router.refresh();
-                        }}
-                      >
-                        {label}
-                      </MenuItem>
-                    ))}
-                  </MenuGroup>
-                  <MenuSeparator className="my-1 h-px bg-admin-line" />
-                  <MenuGroup>
-                    <MenuLabel>{labels.locale}</MenuLabel>
-                    <MenuSeparator className="my-1 h-px bg-admin-line" />
-                    {(
-                      [
-                        ["auto", labels.auto],
-                        ["zh-CN", labels.zh],
-                        ["en", labels.en],
-                      ] as const
-                    ).map(([value, label]) => (
-                      <MenuItem
-                        key={value}
-                        className={cn(localePref === value && "font-semibold")}
-                        onClick={() => {
-                          setCookie(LOCALE_COOKIE, value);
-                          router.refresh();
-                        }}
-                      >
-                        {label}
-                      </MenuItem>
-                    ))}
-                  </MenuGroup>
-                </MenuPopup>
-              </MenuPositioner>
-            </MenuPortal>
-          </MenuRoot>
+          <div className="admin-sidebar-link admin-sidebar-appearance" data-sidebar-row="appearance">
+            <Palette className="size-4 shrink-0" aria-hidden />
+            <span className="admin-appearance-label">{labels.appearance}</span>
+            <span className="admin-appearance-split" aria-hidden />
+            <div className="admin-seg" role="group" aria-label={labels.appearance}>
+              {COLOR_SEGMENTS.map((segment) => {
+                const Icon = segment.icon;
+                const on = mode === segment.value;
+                const label = labels[segment.labelKey];
+                return (
+                  <button
+                    key={segment.value}
+                    type="button"
+                    className={cn(on && "is-on")}
+                    aria-label={label}
+                    aria-pressed={on}
+                    title={label}
+                    onClick={() => chooseColor(segment.value)}
+                  >
+                    <Icon className="size-3.5" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           <button
             type="button"
             className="admin-sidebar-link text-admin-danger"
+            data-sidebar-row="logout"
             onClick={() => logoutRef.current?.requestSubmit()}
           >
             <LogOut className="size-4 shrink-0" />
-            <span>{labels.logout}</span>
+            <span className="truncate">{labels.logout}</span>
           </button>
 
           <form ref={logoutRef} action={logoutAction} className="hidden">

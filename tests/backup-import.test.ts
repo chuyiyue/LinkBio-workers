@@ -80,7 +80,7 @@ const projectsDoc = (): ProjectsDoc => ({
       id: "proj-1",
       categoryId: "cat-apps",
       name: "小部件",
-      summary: "A widget",
+      summary: "",
       summaryZh: "一个小部件",
       summaryEn: "A widget",
       logo: "https://cdn.example/logo.png",
@@ -137,7 +137,11 @@ describe("backup round-trip with projects and advanced fields", () => {
     expect(JSON.stringify(exported.projects)).not.toContain("nameEn");
     expect(exported.projects?.items[0]?.summaryZh).toBe("一个小部件");
     expect(exported.projects?.items[0]?.summaryEn).toBe("A widget");
-    expect(exported.profile.bioLong).toBe("# Hello");
+    expect(exported.projects?.items[0]).not.toHaveProperty("summary");
+    expect(exported.profile).not.toHaveProperty("bioLong");
+    expect(exported.profile.bioLongZh).toBe("中文正文");
+    expect(exported.profile.bioLongEn).toBe("English body");
+    expect(exported.profile.avatarShape).toBe("circle");
     expect(exported.links[0]?.social).toBe(true);
     expect(exported.settings.advancedMode).toBe(true);
     expect(exported.settings.font).toBe("serif");
@@ -146,9 +150,10 @@ describe("backup round-trip with projects and advanced fields", () => {
     await dest.importAll(exported);
     expect(await dest.getProfile()).toMatchObject({
       name: "Ada",
-      bioLong: "# Hello",
+      bioLong: "",
       bioLongZh: "中文正文",
       bioLongEn: "English body",
+      avatarShape: "circle",
     });
     expect(await dest.getLinks()).toMatchObject([{ id: "gh", social: true }]);
     const settings = await dest.getSettings();
@@ -236,7 +241,7 @@ describe("single project and category names", () => {
     }
     expect(doc.items[0]).toMatchObject({
       name: "小部件",
-      summary: "A widget",
+      summary: "",
       summaryZh: "一个小部件",
       summaryEn: "A widget",
     });
@@ -307,10 +312,10 @@ describe("single project and category names", () => {
       { id: "cat-blank", name: "Kept" },
     ]);
     expect(stored.items.map((item) => item.name)).toEqual(["小部件", "English Only"]);
-    expect(stored.items[0]).toMatchObject({ summaryZh: "一个小部件", summaryEn: "A widget" });
-    expect(stored.items[1]).toMatchObject({ summary: "keep", summaryEn: "English summary" });
+    expect(stored.items[0]).toMatchObject({ summary: "", summaryZh: "一个小部件", summaryEn: "A widget" });
+    expect(stored.items[1]).toMatchObject({ summary: "", summaryZh: "", summaryEn: "English summary" });
     const profile = await store.getProfile();
-    expect(profile.bioLong).toBe("# Hello");
+    expect(profile.bioLong).toBe("");
     expect(profile.bioLongZh).toBe("中文正文");
     expect(profile.bioLongEn).toBe("English body");
 

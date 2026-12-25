@@ -38,6 +38,18 @@ import {
 } from "@/lib/security";
 import type { LinkItem } from "@/lib/types";
 import { resolveThemeId } from "@/lib/themes";
+import { fillEmptyPair, type WorkersAi } from "@/lib/translate";
+
+async function readAi(): Promise<WorkersAi | null> {
+  try {
+    const env = await getEnv();
+    const ai = env.AI;
+    if (!ai || typeof ai.run !== "function") return null;
+    return ai as WorkersAi;
+  } catch {
+    return null;
+  }
+}
 
 async function tSite() {
   try {
@@ -156,6 +168,23 @@ export async function saveProfileAction(formData: FormData) {
   const t = await tSite();
   const store = await getStore();
   const current = await store.getProfile();
+  const longOn = formData.get("longBioPresent") === "1";
+  let bioLongZh = longOn ? String(formData.get("bioLongZh") || "") : current.bioLongZh;
+  let bioLongEn = longOn ? String(formData.get("bioLongEn") || "") : current.bioLongEn;
+  let translateFailed = false;
+  if (longOn) {
+    const settings = await getSettings();
+    if (settings.advancedMode) {
+      const filled = await fillEmptyPair(await readAi(), bioLongZh, bioLongEn, {
+        markdown: true,
+        maxChars: 20000,
+      });
+      bioLongZh = filled.zh;
+      bioLongEn = filled.en;
+      translateFailed = filled.status === "failed";
+    }
+  }
+  const shape = String(formData.get("avatarShape") || "");
   await store.setProfile(
     sanitizeProfile({
       ...current,
@@ -163,25 +192,21 @@ export async function saveProfileAction(formData: FormData) {
       username: String(formData.get("username") || ""),
       bio: String(formData.get("bio") || ""),
       avatar: String(formData.get("avatar") || ""),
+      avatarShape: shape === "square" ? "square" : "circle",
       location: String(formData.get("location") || ""),
       email: String(formData.get("email") || ""),
-      bioLong:
-        formData.get("longBioPresent") === "1"
-          ? String(formData.get("bioLong") || "")
-          : current.bioLong,
-      bioLongZh:
-        formData.get("bilingualPresent") === "1"
-          ? String(formData.get("bioLongZh") || "")
-          : current.bioLongZh,
-      bioLongEn:
-        formData.get("bilingualPresent") === "1"
-          ? String(formData.get("bioLongEn") || "")
-          : current.bioLongEn,
+      bioLong: "",
+      bioLongZh,
+      bioLongEn,
     }),
   );
   revalidatePublic();
   await scheduleBackup(store);
-  await flashRedirect("/admin/profile", flashOk(t("admin.profile.saved")));
+  const saved = t("admin.profile.saved");
+  await flashRedirect(
+    "/admin/profile",
+    flashOk(translateFailed ? `${saved} ${t("admin.translate.failed")}` : saved),
+  );
 }
 
 export async function saveSettingsAction(formData: FormData) {
@@ -544,6 +569,19 @@ export async function saveProjectAction(formData: FormData) {
   if (!name.trim()) {
     await flashRedirect(failPath, flashErr(t("admin.projects.nameRequired")));
   }
+  let summaryZh = String(formData.get("summaryZh") || "");
+  let summaryEn = String(formData.get("summaryEn") || "");
+  let translateFailed = false;
+  const settings = await getSettings();
+  if (settings.advancedMode) {
+    const filled = await fillEmptyPair(await readAi(), summaryZh, summaryEn, {
+      markdown: false,
+      maxChars: 1000,
+    });
+    summaryZh = filled.zh;
+    summaryEn = filled.en;
+    translateFailed = filled.status === "failed";
+  }
   if (!id) {
     const siblings = doc.items.filter((item) => item.categoryId === categoryId);
     const order = siblings.reduce((max, item) => Math.max(max, item.order), -1) + 1;
@@ -551,9 +589,9 @@ export async function saveProjectAction(formData: FormData) {
       id: crypto.randomUUID(),
       categoryId,
       name,
-      summary: String(formData.get("summary") || ""),
-      summaryZh: formData.get("bilingualPresent") === "1" ? String(formData.get("summaryZh") || "") : "",
-      summaryEn: formData.get("bilingualPresent") === "1" ? String(formData.get("summaryEn") || "") : "",
+      summary: "",
+      summaryZh,
+      summaryEn,
       logo: String(formData.get("logo") || ""),
       website: String(formData.get("website") || ""),
       github: String(formData.get("github") || ""),
@@ -564,14 +602,13 @@ export async function saveProjectAction(formData: FormData) {
     const idx = doc.items.findIndex((item) => item.id === id);
     if (idx < 0) await flashRedirect("/admin/projects", flashErr(t("admin.projects.notFound")));
     const prev = doc.items[idx]!;
-    const keepLang = formData.get("bilingualPresent") !== "1";
     doc.items[idx] = {
       ...prev,
       categoryId,
       name,
-      summary: String(formData.get("summary") || ""),
-      summaryZh: keepLang ? prev.summaryZh : String(formData.get("summaryZh") || ""),
-      summaryEn: keepLang ? prev.summaryEn : String(formData.get("summaryEn") || ""),
+      summary: "",
+      summaryZh,
+      summaryEn,
       logo: String(formData.get("logo") || ""),
       website: String(formData.get("website") || ""),
       github: String(formData.get("github") || ""),
@@ -582,7 +619,8 @@ export async function saveProjectAction(formData: FormData) {
   await store.setProjects(doc);
   revalidatePublic();
   await scheduleBackup(store);
-  await flashRedirect("/admin/projects", flashOk(id ? t("admin.projects.saved") : t("admin.projects.added")));
+  const saved = id ? t("admin.projects.saved") : t("admin.projects.added");
+  await flashRedirect("/admin/projects", flashOk(translateFailed ? `${saved} ${t("admin.translate.failed")}` : saved));
 }
 
 export async function deleteProjectAction(formData: FormData) {

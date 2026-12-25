@@ -116,7 +116,7 @@ export default async function ProjectsAdminPage({
                           <p className="truncate font-medium text-admin-strong">
                             {item.name || t("admin.stats.empty")}
                           </p>
-                          <p className="truncate text-sm text-admin-muted">{item.summary || item.website || item.github}</p>
+                          <p className="truncate text-sm text-admin-muted">{item.summaryZh || item.summaryEn || item.website || item.github}</p>
                         </Link>
                         <Badge variant={item.enabled ? "success" : "neutral"}>
                           {item.enabled ? t("admin.projects.badgeOn") : t("admin.projects.badgeOff")}
@@ -153,7 +153,7 @@ export default async function ProjectsAdminPage({
                     <div key={item.id} className="admin-list-row">
                       <Link href={`/admin/projects/${item.id}`} className="min-w-0 flex-1">
                         <p className="truncate font-medium text-admin-strong">{item.name || t("admin.stats.empty")}</p>
-                        <p className="truncate text-sm text-admin-muted">{item.summary || item.website || item.github}</p>
+                        <p className="truncate text-sm text-admin-muted">{item.summaryZh || item.summaryEn || item.website || item.github}</p>
                       </Link>
                       <Badge variant={item.enabled ? "success" : "neutral"}>
                         {item.enabled ? t("admin.projects.badgeOn") : t("admin.projects.badgeOff")}

@@ -1,4 +1,5 @@
 import { readGithubRepo, type GithubCacheEntry, type GithubRepoSpec } from "./github-repo";
+import { foldLegacyBody } from "./localized";
 import {
   DEFAULT_ANALYTICS,
   DEFAULT_BACKUP_CONFIG,
@@ -47,17 +48,11 @@ export class BioStore {
   async getProfile(): Promise<Profile> {
     const raw = await this.getJson<Partial<Profile>>(KV_KEYS.PROFILE);
     if (!raw) return { ...DEFAULT_PROFILE };
-    return {
-      ...DEFAULT_PROFILE,
-      ...raw,
-      bioLong: str(raw.bioLong, 20000),
-      bioLongZh: str(raw.bioLongZh, 20000),
-      bioLongEn: str(raw.bioLongEn, 20000),
-    };
+    return sanitizeProfile(raw);
   }
 
   async setProfile(profile: Profile): Promise<void> {
-    await this.kv.put(KV_KEYS.PROFILE, JSON.stringify(profile));
+    await this.kv.put(KV_KEYS.PROFILE, JSON.stringify(profileWithoutPrimary(sanitizeProfile(profile))));
   }
 
   async getLinks(): Promise<LinkItem[]> {
@@ -92,7 +87,7 @@ export class BioStore {
   }
 
   async setProjects(doc: ProjectsDoc): Promise<void> {
-    await this.kv.put(KV_KEYS.PROJECTS, JSON.stringify(sanitizeProjects(doc)));
+    await this.kv.put(KV_KEYS.PROJECTS, JSON.stringify(projectsForStorage(sanitizeProjects(doc))));
   }
 
   /** Stars and archived flag. Fresh for 6h. Failures keep the previous value and back off for 1h. */
@@ -199,10 +194,10 @@ export class BioStore {
     const payload: BackupPayload = {
       version: 1,
       exportedAt: new Date().toISOString(),
-      profile,
+      profile: profileWithoutPrimary(profile) as Profile,
       links,
       settings,
-      projects,
+      projects: projectsForStorage(projects),
     };
     if (analytics) payload.analytics = analytics;
     if (backup) {
@@ -472,16 +467,40 @@ function str(v: unknown, max = 500): string {
 const FOOTER_MODES: FooterMode[] = ["default", "custom", "auth_only", "off"];
 
 export function sanitizeProfile(input: Partial<Profile>): Profile {
+  const long = foldLegacyBody(
+    str(input.bioLong, 20000),
+    str(input.bioLongZh, 20000),
+    str(input.bioLongEn, 20000),
+  );
   return {
     name: str(input.name, 80) || DEFAULT_PROFILE.name,
     username: str(input.username, 40).replace(/[^a-zA-Z0-9._-]/g, "") || DEFAULT_PROFILE.username,
     bio: str(input.bio, 500) || "",
     avatar: sanitizeUrl(str(input.avatar, 2000)),
+    avatarShape: input.avatarShape === "square" ? "square" : "circle",
     location: str(input.location, 120),
     email: str(input.email, 120),
-    bioLong: str(input.bioLong, 20000),
-    bioLongZh: str(input.bioLongZh, 20000),
-    bioLongEn: str(input.bioLongEn, 20000),
+    bioLong: "",
+    bioLongZh: long.zh,
+    bioLongEn: long.en,
+  };
+}
+
+function profileWithoutPrimary(profile: Profile): Omit<Profile, "bioLong"> {
+  const copy = { ...profile };
+  delete (copy as { bioLong?: string }).bioLong;
+  return copy;
+}
+
+/** Drop the retired primary summary before KV writes and backup export. */
+export function projectsForStorage(doc: ProjectsDoc): ProjectsDoc {
+  return {
+    categories: doc.categories,
+    items: doc.items.map((item) => {
+      const copy = { ...item };
+      delete (copy as { summary?: string }).summary;
+      return copy;
+    }),
   };
 }
 
@@ -642,13 +661,18 @@ export function sanitizeCategory(input: LegacyNamed<ProjectCategory>, index = 0)
 }
 
 export function sanitizeProject(input: LegacyNamed<ProjectItem>, index = 0): ProjectItem {
+  const summary = foldLegacyBody(
+    str(input.summary, 1000),
+    str(input.summaryZh, 1000),
+    str(input.summaryEn, 1000),
+  );
   return {
     id: cleanId(input.id),
     categoryId: str(input.categoryId, 64),
     name: mergeLegacyName(input),
-    summary: str(input.summary, 1000),
-    summaryZh: str(input.summaryZh, 1000),
-    summaryEn: str(input.summaryEn, 1000),
+    summary: "",
+    summaryZh: summary.zh,
+    summaryEn: summary.en,
     logo: sanitizeHttpsUrl(str(input.logo, 2000)),
     website: sanitizeUrl(str(input.website, 2000)),
     github: sanitizeUrl(str(input.github, 2000)),

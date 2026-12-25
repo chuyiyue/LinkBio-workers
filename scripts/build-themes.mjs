@@ -92,6 +92,13 @@ if (!manifests.some((m) => m.id === FALLBACK)) {
   fail('fallback theme "' + FALLBACK + '" is required');
 }
 
+const variantsPath = join(themesDir, "_variants.css");
+if (existsSync(variantsPath)) {
+  cssParts.push("/* === _variants.css === */\n");
+  cssParts.push(readFileSync(variantsPath, "utf8"));
+  cssParts.push("\n");
+}
+
 const body = JSON.stringify(
   manifests.map((m) => ({
     id: m.id,

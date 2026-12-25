@@ -73,6 +73,7 @@ describe("settings defaults and legacy KV", () => {
     const store = createStore(kv.asNamespace());
     const profile = await store.getProfile();
     expect(profile.name).toBe("Ada");
+    expect(profile.avatarShape).toBe("circle");
     expect(profile.bioLong).toBe("");
     expect(profile.bioLongZh).toBe("");
     expect(profile.bioLongEn).toBe("");
@@ -80,7 +81,12 @@ describe("settings defaults and legacy KV", () => {
     expect(links[0]?.social).toBe(false);
     expect(sanitizeLink({ title: "A", url: "https://example.com" }).social).toBe(false);
     expect(sanitizeLink({ title: "A", url: "https://example.com", social: true }).social).toBe(true);
-    expect(sanitizeProfile({ ...DEFAULT_PROFILE, name: "Ada", bioLong: "hello" }).bioLong).toBe("hello");
+    const folded = sanitizeProfile({ ...DEFAULT_PROFILE, name: "Ada", bioLong: "hello" });
+    expect(folded.bioLong).toBe("");
+    expect(folded.bioLongEn).toBe("hello");
+    expect(folded.bioLongZh).toBe("");
+    expect(sanitizeProfile({ ...DEFAULT_PROFILE, avatarShape: "square" }).avatarShape).toBe("square");
+    expect(sanitizeProfile({ ...DEFAULT_PROFILE }).avatarShape).toBe("circle");
   });
 
   it("falls back across bilingual fields", () => {

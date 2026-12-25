@@ -13,21 +13,18 @@ export function ProjectFields({
   t,
   item,
   categories,
-  bilingual,
   submitLabel,
 }: {
   csrf: string;
   t: TranslateFn;
   item?: ProjectItem;
   categories: ProjectCategory[];
-  bilingual: boolean;
   submitLabel: string;
 }) {
   return (
     <div className="space-y-4">
       <input type="hidden" name={CSRF_FIELD} value={csrf} />
       {item ? <input type="hidden" name="id" value={item.id} /> : null}
-      {bilingual ? <input type="hidden" name="bilingualPresent" value="1" /> : null}
       <Input
         id="name"
         name="name"
@@ -36,26 +33,16 @@ export function ProjectFields({
         required
         maxLength={80}
       />
-      <InputArea
-        id="summary"
-        name="summary"
-        label={t("admin.projects.summary")}
-        defaultValue={item?.summary ?? ""}
-        maxLength={1000}
-        rows={4}
-      />
-      {bilingual ? (
-        <div className="space-y-3">
-          <div className="flex items-center gap-1.5 text-sm text-admin-text">
-            <span>{t("admin.advanced.bilingual")}</span>
-            <InfoTip label={t("admin.advanced.about")} text={t("admin.advanced.bilingualHint")} />
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <InputArea id="summaryZh" name="summaryZh" label={t("admin.projects.summaryZh")} defaultValue={item?.summaryZh ?? ""} maxLength={1000} rows={3} />
-            <InputArea id="summaryEn" name="summaryEn" label={t("admin.projects.summaryEn")} defaultValue={item?.summaryEn ?? ""} maxLength={1000} rows={3} />
-          </div>
+      <div className="space-y-3">
+        <div className="flex items-center gap-1.5 text-sm font-medium text-admin-text">
+          <span>{t("admin.projects.summary")}</span>
+          <InfoTip label={t("admin.advanced.about")} text={t("admin.projects.summaryHint")} />
         </div>
-      ) : null}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <InputArea id="summaryZh" name="summaryZh" label={t("admin.projects.summaryZh")} defaultValue={item?.summaryZh ?? ""} maxLength={1000} rows={4} />
+          <InputArea id="summaryEn" name="summaryEn" label={t("admin.projects.summaryEn")} defaultValue={item?.summaryEn ?? ""} maxLength={1000} rows={4} />
+        </div>
+      </div>
       <AdminSelect
         id="categoryId"
         name="categoryId"

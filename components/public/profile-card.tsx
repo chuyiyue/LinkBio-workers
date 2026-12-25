@@ -4,19 +4,20 @@ import { cn } from "@/lib/utils";
 export function ProfileCard({ profile }: { profile: Profile }) {
   const initial = (profile.name || "?").trim().charAt(0).toUpperCase() || "?";
   return (
-    <div className="theme-profile flex w-full min-w-0 max-w-full flex-col items-center gap-3 text-center">
-      <div className="relative">
+    <div className="theme-profile">
+      <div className="theme-banner" aria-hidden="true" />
+      <div className="theme-avatar-slot">
         {profile.avatar ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={profile.avatar}
             alt={profile.name || ""}
-            className="theme-avatar h-24 w-24 rounded-full border-2 border-border object-cover shadow-xl"
+            className="theme-avatar h-24 w-24 border-2 border-border object-cover shadow-xl"
           />
         ) : (
           <div
             className={cn(
-              "theme-avatar theme-avatar-fallback flex h-24 w-24 items-center justify-center rounded-full border-2 border-border",
+              "theme-avatar theme-avatar-fallback flex h-24 w-24 items-center justify-center border-2 border-border",
               "bg-muted text-2xl font-semibold text-muted-foreground shadow-xl",
             )}
           >
@@ -24,7 +25,7 @@ export function ProfileCard({ profile }: { profile: Profile }) {
           </div>
         )}
       </div>
-      <div className="space-y-1">
+      <div className="theme-identity">
         <h1 className="text-2xl font-semibold tracking-tight">{profile.name}</h1>
         {profile.username ? (
           <p className="theme-username text-sm text-muted-foreground">@{profile.username}</p>
@@ -35,7 +36,7 @@ export function ProfileCard({ profile }: { profile: Profile }) {
           {profile.bio}
         </p>
       ) : null}
-      <div className="theme-meta flex flex-wrap items-center justify-center gap-2 text-xs text-muted-foreground">
+      <div className="theme-meta">
         {profile.location ? <span>{profile.location}</span> : null}
         {profile.email ? (
           <a className="rounded-sm underline-offset-2 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" href={`mailto:${profile.email}`}>

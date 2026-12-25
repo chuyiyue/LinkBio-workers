@@ -1,0 +1,339 @@
+/*
+ * Layout personalities. Shared markup, different placement.
+ * The default pack (minimal) is intentionally absent: its column stays as _default + minimal/tokens.css.
+ * Loaded after every tokens.css.
+ */
+
+/* Aurora — poster. Large centered avatar, airy single column. */
+[data-theme-id="aurora"] .theme-stack {
+  max-width: 30rem;
+}
+
+[data-theme-id="aurora"] .theme-profile {
+  gap: 1rem;
+}
+
+[data-theme-id="aurora"] .theme-avatar,
+[data-theme-id="aurora"] .theme-avatar-fallback {
+  width: 7.25rem;
+  height: 7.25rem;
+}
+
+[data-theme-id="aurora"] .theme-longbio {
+  background: hsl(var(--card) / 0.72);
+  border: 1px solid hsl(var(--border));
+  box-shadow: var(--theme-shadow, none);
+}
+
+/* Anthropic — editorial. Avatar sits beside the name, text is left aligned. */
+[data-theme-id="anthropic"] .theme-profile-card,
+[data-theme-id="anthropic"] .theme-profile,
+[data-theme-id="anthropic"] .theme-identity {
+  align-items: flex-start;
+  text-align: left;
+}
+
+[data-theme-id="anthropic"] .theme-profile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.9rem;
+  row-gap: 0.65rem;
+}
+
+[data-theme-id="anthropic"] .theme-avatar-slot {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+[data-theme-id="anthropic"] .theme-identity {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+
+[data-theme-id="anthropic"] .theme-bio,
+[data-theme-id="anthropic"] .theme-meta {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  max-width: none;
+}
+
+[data-theme-id="anthropic"] .theme-avatar,
+[data-theme-id="anthropic"] .theme-avatar-fallback {
+  width: 3.75rem;
+  height: 3.75rem;
+}
+
+[data-theme-id="anthropic"] .theme-social {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+[data-theme-id="anthropic"] .theme-longbio {
+  background: hsl(var(--card));
+  border: 2px solid hsl(var(--foreground));
+  box-shadow: none;
+}
+
+/* Liquid glass — centered, links wrap as capsules. */
+[data-theme-id="liquid-glass"] .theme-avatar,
+[data-theme-id="liquid-glass"] .theme-avatar-fallback {
+  width: 6.75rem;
+  height: 6.75rem;
+}
+
+[data-theme-id="liquid-glass"] .theme-links {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+[data-theme-id="liquid-glass"] a.theme-link {
+  width: auto;
+  flex: 1 1 9.5rem;
+  border-radius: 9999px;
+  justify-content: center;
+}
+
+[data-theme-id="liquid-glass"] .theme-longbio {
+  background: hsl(var(--card) / 0.55);
+}
+
+/* Material — centered, two link columns once there is room inside the card. */
+[data-theme-id="md3"] .theme-avatar,
+[data-theme-id="md3"] .theme-avatar-fallback {
+  width: 6.5rem;
+  height: 6.5rem;
+}
+
+@media (min-width: 640px) {
+  [data-theme-id="md3"] .theme-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+[data-theme-id="md3"] .theme-longbio {
+  background: hsl(var(--card));
+  border-radius: 1.5rem;
+}
+
+/* NodeSeek — forum author row, left aligned. */
+[data-theme-id="nodeseek"] .theme-profile-card,
+[data-theme-id="nodeseek"] .theme-profile,
+[data-theme-id="nodeseek"] .theme-identity {
+  align-items: flex-start;
+  text-align: left;
+}
+
+[data-theme-id="nodeseek"] .theme-profile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.75rem;
+  row-gap: 0.45rem;
+}
+
+[data-theme-id="nodeseek"] .theme-avatar-slot {
+  grid-row: 1;
+  grid-column: 1;
+}
+
+[data-theme-id="nodeseek"] .theme-identity {
+  grid-row: 1;
+  grid-column: 2;
+  align-self: center;
+}
+
+[data-theme-id="nodeseek"] .theme-bio,
+[data-theme-id="nodeseek"] .theme-meta {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  max-width: none;
+}
+
+[data-theme-id="nodeseek"] .theme-avatar,
+[data-theme-id="nodeseek"] .theme-avatar-fallback {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+[data-theme-id="nodeseek"] .theme-social {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+[data-theme-id="nodeseek"] .theme-stack {
+  max-width: 36rem;
+}
+
+/* QT Cool — sticker journal. Small rotations, clipped by the page. */
+[data-theme-id="qtcool"] .theme-page {
+  overflow-x: clip;
+}
+
+[data-theme-id="qtcool"] .theme-avatar,
+[data-theme-id="qtcool"] .theme-avatar-fallback {
+  box-shadow: 0 0 0 3px #fff, 3px 4px 0 #111;
+  transform: rotate(-3deg);
+}
+
+[data-theme-id="qtcool"] .theme-link-icon {
+  border-radius: 0.2rem;
+  outline: 2px solid #111;
+  outline-offset: 1px;
+  transform: rotate(-3deg);
+}
+
+[data-theme-id="qtcool"] .theme-link:first-child .theme-link-icon {
+  outline-color: #fff;
+}
+
+[data-theme-id="qtcool"] .theme-link:nth-child(2n) .theme-link-icon {
+  transform: rotate(2.5deg);
+}
+
+[data-theme-id="qtcool"] .theme-longbio {
+  position: relative;
+  margin-top: 0.4rem;
+  background: #fff4a8;
+  color: #1a1a1a;
+  border: 2px solid #111;
+  box-shadow: 4px 4px 0 #111;
+  transform: rotate(-0.7deg);
+}
+
+[data-theme-id="qtcool"] .theme-longbio::before {
+  content: "";
+  position: absolute;
+  top: -0.45rem;
+  left: 1.2rem;
+  width: 4.2rem;
+  height: 1.05rem;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  transform: rotate(-3deg);
+}
+
+[data-theme-id="qtcool"] .theme-longbio .theme-prose,
+[data-theme-id="qtcool"] .theme-longbio .theme-prose a {
+  color: #1a1a1a;
+}
+
+@media (max-width: 640px) {
+  [data-theme-id="qtcool"] .theme-avatar,
+  [data-theme-id="qtcool"] .theme-avatar-fallback,
+  [data-theme-id="qtcool"] .theme-link-icon {
+    transform: rotate(-1.5deg);
+  }
+
+  [data-theme-id="qtcool"] .theme-longbio {
+    transform: none;
+  }
+}
+
+/* X — profile column. Banner, avatar overlapping the lower left, timeline rows. */
+[data-theme-id="xandroid"] {
+  --theme-content-max: 40rem;
+}
+
+[data-theme-id="xandroid"] .theme-stack {
+  max-width: 40rem;
+}
+
+[data-theme-id="xandroid"] .theme-profile-card {
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+}
+
+[data-theme-id="xandroid"] .theme-profile {
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.35rem;
+  padding: 0 1rem 0.9rem;
+}
+
+[data-theme-id="xandroid"] .theme-banner {
+  display: block;
+  width: calc(100% + 2rem);
+  height: 7.5rem;
+  margin: 0 -1rem 0;
+  background: linear-gradient(115deg, #5b6770 0%, #1d9bf0 130%);
+}
+
+[data-theme-id="xandroid"] .theme-avatar-slot {
+  margin-top: -2.7rem;
+}
+
+[data-theme-id="xandroid"] .theme-identity {
+  align-items: flex-start;
+  text-align: left;
+}
+
+[data-theme-id="xandroid"] .theme-bio {
+  max-width: none;
+  text-align: left;
+}
+
+[data-theme-id="xandroid"] .theme-meta,
+[data-theme-id="xandroid"] .theme-social {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+[data-theme-id="xandroid"] .theme-social {
+  padding: 0.35rem 1rem 0.75rem;
+}
+
+[data-theme-id="xandroid"] .theme-avatar,
+[data-theme-id="xandroid"] .theme-avatar-fallback {
+  width: 5.15rem;
+  height: 5.15rem;
+  border: 4px solid hsl(var(--card)) !important;
+}
+
+[data-theme-id="xandroid"] .theme-longbio {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0;
+  box-shadow: none;
+  text-align: left;
+}
+
+/* Firecrawl — product page. Hero stays centered, links become two cards when wide. */
+[data-theme-id="firecrawl"] .theme-stack {
+  max-width: 40rem;
+}
+
+[data-theme-id="firecrawl"] .theme-profile h1 {
+  font-size: clamp(1.7rem, 4vw, 2.15rem);
+  font-weight: 700;
+}
+
+[data-theme-id="firecrawl"] .theme-avatar,
+[data-theme-id="firecrawl"] .theme-avatar-fallback {
+  width: 6.25rem;
+  height: 6.25rem;
+}
+
+@media (min-width: 640px) {
+  [data-theme-id="firecrawl"] .theme-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+[data-theme-id="firecrawl"] .theme-longbio {
+  background: hsl(var(--card) / 0.72);
+  border: 1px solid hsl(var(--border));
+}
+
+[data-theme-id] .theme-longbio {
+  padding: 1rem 1.05rem;
+}
+
+/* Square avatar wins over theme circle masks, including !important circles. */
+[data-avatar="square"] .theme-avatar,
+[data-avatar="square"] .theme-avatar-fallback {
+  border-radius: 0.55rem !important;
+}

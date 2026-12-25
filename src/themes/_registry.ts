@@ -108,6 +108,19 @@ export const THEME_MANIFESTS: ThemeManifest[] = [
     }
   },
   {
+    "id": "tiktok",
+    "name": "TikTok",
+    "nameZh": "TikTok",
+    "description": "TikTok profile — black canvas, cyan/red RGB split, centered avatar and @handle, capsule links. Light mode stays readable.",
+    "version": 1,
+    "tokensFile": "tokens.css",
+    "features": {
+      "blur": false,
+      "gradientBg": false,
+      "customFonts": false
+    }
+  },
+  {
     "id": "xandroid",
     "name": "X Android",
     "nameZh": "X Android",

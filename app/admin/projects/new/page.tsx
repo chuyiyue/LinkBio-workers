@@ -7,7 +7,6 @@ import { ProjectFields } from "@/components/admin/project-form";
 import { isAdminSession } from "@/lib/auth";
 import { getAdminUi } from "@/lib/admin-ui";
 import { getCsrfToken } from "@/lib/csrf";
-import { featureOn } from "@/lib/features";
 import { resolveAdminFlash } from "@/lib/flash";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +17,7 @@ export default async function NewProjectPage({
   searchParams: Promise<{ msg?: string }>;
 }) {
   if (!(await isAdminSession())) redirect("/admin/login");
-  const { store, settings, t } = await getAdminUi();
+  const { store, t } = await getAdminUi();
   const doc = await store.getProjects();
   const csrf = await getCsrfToken();
   const flash = await resolveAdminFlash((await searchParams).msg);
@@ -44,7 +43,6 @@ export default async function NewProjectPage({
               csrf={csrf}
               t={t}
               categories={doc.categories}
-              bilingual={featureOn(settings, "bilingual")}
               submitLabel={t("admin.projects.add")}
             />
           </form>

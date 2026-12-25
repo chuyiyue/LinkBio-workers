@@ -1,0 +1,165 @@
+/*
+ * Theme: tiktok — profile page, not a feed.
+ * Static cyan/red split. A slow shadow swap runs only when motion is allowed.
+ * Light mode keeps black capsules and dark ink so the split stays readable.
+ */
+
+[data-theme-id="tiktok"] {
+  --theme-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --theme-radius: 9999px;
+  --theme-card-radius: 1.25rem;
+  --theme-link-radius: 9999px;
+  --theme-shadow: none;
+  --theme-content-max: 28rem;
+  --primary: 349 99% 58%;
+  --ring: 349 99% 58%;
+  --primary-foreground: 0 0% 100%;
+  --tt-cyan: #25f4ee;
+  --tt-red: #fe2c55;
+  font-family: var(--theme-font);
+  font-weight: 500;
+}
+
+[data-theme-id="tiktok"][data-theme="dark"],
+[data-theme-id="tiktok"][data-theme="system"] {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 7%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 7%;
+  --popover-foreground: 0 0% 100%;
+  --secondary: 0 0% 12%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 12%;
+  --muted-foreground: 0 0% 78%;
+  --accent: 0 0% 14%;
+  --accent-foreground: 0 0% 100%;
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme-id="tiktok"][data-theme="system"] {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 32%;
+    --accent: 0 0% 94%;
+    --accent-foreground: 0 0% 7%;
+    --border: 0 0% 86%;
+    --input: 0 0% 86%;
+  }
+}
+
+[data-theme-id="tiktok"][data-theme="light"] {
+  --background: 0 0% 98%;
+  --foreground: 0 0% 7%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 7%;
+  --secondary: 0 0% 94%;
+  --secondary-foreground: 0 0% 7%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 32%;
+  --accent: 0 0% 94%;
+  --accent-foreground: 0 0% 7%;
+  --border: 0 0% 86%;
+  --input: 0 0% 86%;
+}
+
+[data-theme-id="tiktok"] .theme-page,
+[data-theme-id="tiktok"] .theme-page--gradient {
+  background-color: hsl(var(--background));
+  background-image: none;
+}
+
+[data-theme-id="tiktok"] .theme-stack {
+  max-width: 28rem;
+}
+
+[data-theme-id="tiktok"] .theme-profile-card {
+  align-items: center;
+  text-align: center;
+}
+
+[data-theme-id="tiktok"] .theme-profile h1 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-shadow: -2px 0 0 var(--tt-cyan), 2px 0 0 var(--tt-red);
+}
+
+[data-theme-id="tiktok"] .theme-username {
+  font-weight: 600;
+}
+
+[data-theme-id="tiktok"] .theme-avatar,
+[data-theme-id="tiktok"] .theme-avatar-fallback {
+  width: 6.5rem;
+  height: 6.5rem;
+  border-width: 0 !important;
+  box-shadow: -4px 0 0 var(--tt-cyan), 4px 0 0 var(--tt-red);
+}
+
+[data-theme-id="tiktok"] .theme-links {
+  width: 100%;
+  gap: 0.65rem;
+}
+
+[data-theme-id="tiktok"] a.theme-link {
+  justify-content: center;
+  border-radius: 9999px;
+  border: 0;
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+  box-shadow: -2px 0 0 var(--tt-cyan), 2px 0 0 var(--tt-red);
+}
+
+[data-theme-id="tiktok"] a.theme-link .theme-link-icon,
+[data-theme-id="tiktok"] a.theme-link .theme-link-external {
+  color: #fff;
+  opacity: 0.9;
+}
+
+[data-theme-id="tiktok"] .theme-longbio {
+  border-radius: 1.25rem;
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  box-shadow: -3px 0 0 var(--tt-cyan), 3px 0 0 var(--tt-red);
+}
+
+[data-theme-id="tiktok"] .theme-social {
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme-id="tiktok"] .theme-avatar,
+  [data-theme-id="tiktok"] .theme-avatar-fallback {
+    animation: tiktok-split 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes tiktok-split {
+  0%,
+  100% {
+    box-shadow: -4px 0 0 var(--tt-cyan), 4px 0 0 var(--tt-red);
+  }
+  50% {
+    box-shadow: 4px 0 0 var(--tt-cyan), -4px 0 0 var(--tt-red);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme-id="tiktok"] .theme-avatar,
+  [data-theme-id="tiktok"] .theme-avatar-fallback {
+    animation: none;
+  }
+}

@@ -2,7 +2,7 @@ import { Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { GithubCacheEntry } from "@/lib/github-repo";
 import type { Locale, ProjectsDoc } from "@/lib/types";
-import { pickLocalized } from "@/lib/localized";
+import { pickPair } from "@/lib/localized";
 
 export function ProjectBoard({
   doc,
@@ -50,7 +50,7 @@ export function ProjectBoard({
           <div className="theme-project-grid">
             {group.items.map((item) => {
               const name = item.name;
-              const summary = pickLocalized(item.summary, item.summaryZh, item.summaryEn, locale, bilingual);
+              const summary = pickPair(item.summaryZh, item.summaryEn, locale, bilingual);
               const meta = metas[item.id];
               const stars = meta && typeof meta.stars === "number" ? meta.stars : null;
               return (

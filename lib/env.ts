@@ -8,6 +8,8 @@ export type CloudflareEnv = {
   DEFAULT_THEME: string;
   ADMIN_PASSWORD: string;
   SESSION_SECRET: string;
+  /** Absent in unit tests and in checkouts without the Workers AI binding. */
+  AI?: Ai;
 };
 
 /**

@@ -13,7 +13,7 @@ import { featureOn } from "@/lib/features";
 import { activeFontFamily, activeFontStylesheet } from "@/lib/fonts";
 import { parseGithubRepo, type GithubCacheEntry } from "@/lib/github-repo";
 import { createT, htmlLang } from "@/lib/i18n";
-import { pickLocalized } from "@/lib/localized";
+import { pickPair } from "@/lib/localized";
 import { renderMarkdown } from "@/lib/markdown";
 import { isLikelyBot } from "@/lib/security";
 import { getTheme, resolveThemeId } from "@/lib/themes";
@@ -49,7 +49,7 @@ export async function PublicFrame({ page }: { page: "home" | "projects" }) {
   const socialLinks = socialOn ? links.filter((link) => link.enabled && link.social && link.url) : [];
   const listLinks = socialOn ? links.filter((link) => !link.social) : links;
   const longMd = featureOn(settings, "longBio")
-    ? pickLocalized(profile.bioLong, profile.bioLongZh, profile.bioLongEn, locale, bilingual)
+    ? pickPair(profile.bioLongZh, profile.bioLongEn, locale, bilingual)
     : "";
   const longHtml = longMd.trim() ? renderMarkdown(longMd) : "";
 
@@ -85,6 +85,7 @@ export async function PublicFrame({ page }: { page: "home" | "projects" }) {
         lang={htmlLang(locale)}
         data-theme={colorMode}
         data-theme-id={themeId}
+        data-avatar={profile.avatarShape === "square" ? "square" : "circle"}
         className="relative min-h-screen min-h-dvh bg-background text-foreground"
         style={fontStyle}
       >
@@ -125,16 +126,20 @@ export async function PublicFrame({ page }: { page: "home" | "projects" }) {
               />
             ) : null}
             {page === "home" ? (
-              <div className="theme-card flex w-full min-w-0 flex-col items-center gap-[inherit]">
-                <ProfileCard profile={profile} />
-                {socialLinks.length ? <SocialRow links={socialLinks} label={t("public.social.label")} /> : null}
+              <div className="theme-home">
+                <div className="theme-card theme-profile-card">
+                  <ProfileCard profile={profile} />
+                  {socialLinks.length ? <SocialRow links={socialLinks} label={t("public.social.label")} /> : null}
+                  <LinkList
+                    links={listLinks}
+                    emptyLabel={socialLinks.length ? "" : t("public.emptyLinks")}
+                  />
+                </div>
                 {longHtml ? (
-                  <div className="theme-prose" dangerouslySetInnerHTML={{ __html: longHtml }} />
+                  <section className="theme-card theme-longbio" aria-label={t("public.longBio")}>
+                    <div className="theme-prose" dangerouslySetInnerHTML={{ __html: longHtml }} />
+                  </section>
                 ) : null}
-                <LinkList
-                  links={listLinks}
-                  emptyLabel={socialLinks.length ? "" : t("public.emptyLinks")}
-                />
               </div>
             ) : (
               <ProjectBoard

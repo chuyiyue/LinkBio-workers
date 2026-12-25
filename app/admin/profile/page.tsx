@@ -22,7 +22,6 @@ export default async function ProfilePage({
   if (!(await isAdminSession())) redirect("/admin/login");
   const { store, settings, t } = await getAdminUi();
   const longBio = featureOn(settings, "longBio");
-  const bilingual = featureOn(settings, "bilingual");
   const profile = await store.getProfile();
   const csrf = await getCsrfToken();
   const sp = await searchParams;
@@ -67,35 +66,24 @@ export default async function ProfilePage({
                 <span>{t("admin.profile.longBio")}</span>
                 <InfoTip label={t("admin.advanced.about")} text={t("admin.profile.longBioHint")} />
               </div>
-              <InputArea
-                id="bioLong"
-                name="bioLong"
-                label={t("admin.profile.longBioPrimary")}
-                defaultValue={profile.bioLong}
-                maxLength={20000}
-                rows={8}
-              />
-              {bilingual ? (
-                <>
-                  <input type="hidden" name="bilingualPresent" value="1" />
-                  <InputArea
-                    id="bioLongZh"
-                    name="bioLongZh"
-                    label={t("admin.profile.longBioZh")}
-                    defaultValue={profile.bioLongZh}
-                    maxLength={20000}
-                    rows={6}
-                  />
-                  <InputArea
-                    id="bioLongEn"
-                    name="bioLongEn"
-                    label={t("admin.profile.longBioEn")}
-                    defaultValue={profile.bioLongEn}
-                    maxLength={20000}
-                    rows={6}
-                  />
-                </>
-              ) : null}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <InputArea
+                  id="bioLongZh"
+                  name="bioLongZh"
+                  label={t("admin.profile.longBioZh")}
+                  defaultValue={profile.bioLongZh}
+                  maxLength={20000}
+                  rows={8}
+                />
+                <InputArea
+                  id="bioLongEn"
+                  name="bioLongEn"
+                  label={t("admin.profile.longBioEn")}
+                  defaultValue={profile.bioLongEn}
+                  maxLength={20000}
+                  rows={8}
+                />
+              </div>
             </div>
           ) : null}
           <Input
@@ -106,6 +94,29 @@ export default async function ProfilePage({
             defaultValue={profile.avatar}
             maxLength={2000}
           />
+          <fieldset className="space-y-2">
+            <legend className="text-sm font-medium text-admin-text">{t("admin.profile.avatarShape")}</legend>
+            <div className="admin-choice" role="radiogroup" aria-label={t("admin.profile.avatarShape")}>
+              <label>
+                <input
+                  type="radio"
+                  name="avatarShape"
+                  value="circle"
+                  defaultChecked={profile.avatarShape !== "square"}
+                />
+                {t("admin.profile.avatarCircle")}
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="avatarShape"
+                  value="square"
+                  defaultChecked={profile.avatarShape === "square"}
+                />
+                {t("admin.profile.avatarSquare")}
+              </label>
+            </div>
+          </fieldset>
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
               id="location"
