@@ -19,12 +19,6 @@
   height: 7.25rem;
 }
 
-[data-theme-id="aurora"] .theme-longbio {
-  background: hsl(var(--card) / 0.72);
-  border: 1px solid hsl(var(--border));
-  box-shadow: var(--theme-shadow, none);
-}
-
 /* Anthropic — editorial. Avatar sits beside the name, text is left aligned. */
 [data-theme-id="anthropic"] .theme-profile-card,
 [data-theme-id="anthropic"] .theme-profile,
@@ -69,12 +63,6 @@
   width: 100%;
 }
 
-[data-theme-id="anthropic"] .theme-longbio {
-  background: hsl(var(--card));
-  border: 2px solid hsl(var(--foreground));
-  box-shadow: none;
-}
-
 /* Liquid glass — centered, links wrap as capsules. */
 [data-theme-id="liquid-glass"] .theme-avatar,
 [data-theme-id="liquid-glass"] .theme-avatar-fallback {
@@ -95,10 +83,6 @@
   justify-content: center;
 }
 
-[data-theme-id="liquid-glass"] .theme-longbio {
-  background: hsl(var(--card) / 0.55);
-}
-
 /* Material — centered, two link columns once there is room inside the card. */
 [data-theme-id="md3"] .theme-avatar,
 [data-theme-id="md3"] .theme-avatar-fallback {
@@ -111,11 +95,6 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
-}
-
-[data-theme-id="md3"] .theme-longbio {
-  background: hsl(var(--card));
-  border-radius: 1.5rem;
 }
 
 /* NodeSeek — forum author row, left aligned. */
@@ -197,8 +176,10 @@
   margin-top: 0.4rem;
   background: #fff4a8;
   color: #1a1a1a;
-  border: 2px solid #111;
-  box-shadow: 4px 4px 0 #111;
+  /* Same stroke and corner as the profile card. The yellow fill and tilt stay. */
+  border: var(--qtcool-border-w) solid hsl(var(--qtcool-ink));
+  border-radius: var(--theme-card-radius, var(--theme-radius, 1rem));
+  box-shadow: var(--qtcool-shadow);
   transform: rotate(-0.7deg);
 }
 
@@ -206,11 +187,12 @@
   content: "";
   position: absolute;
   top: -0.45rem;
-  left: 1.2rem;
+  left: var(--theme-card-radius, var(--theme-radius, 1rem));
   width: 4.2rem;
   height: 1.05rem;
   background: rgba(255, 255, 255, 0.62);
   border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: calc(var(--theme-card-radius, var(--theme-radius, 1rem)) * 0.2);
   transform: rotate(-3deg);
 }
 
@@ -295,7 +277,7 @@
 [data-theme-id="xandroid"] .theme-longbio {
   background: hsl(var(--card));
   border: 1px solid hsl(var(--border));
-  border-radius: 0;
+  border-radius: var(--theme-card-radius, var(--theme-radius, 1rem));
   box-shadow: none;
   text-align: left;
 }
@@ -323,13 +305,10 @@
   }
 }
 
-[data-theme-id="firecrawl"] .theme-longbio {
-  background: hsl(var(--card) / 0.72);
-  border: 1px solid hsl(var(--border));
-}
-
+/* Radius follows the card token. A later literal here would square one side only. */
 [data-theme-id] .theme-longbio {
   padding: 1rem 1.05rem;
+  border-radius: var(--theme-card-radius, var(--theme-radius, 1rem));
 }
 
 /* Square avatar wins over theme circle masks, including !important circles. */

@@ -129,13 +129,6 @@
   opacity: 0.9;
 }
 
-[data-theme-id="tiktok"] .theme-longbio {
-  border-radius: 1.25rem;
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
-  box-shadow: -3px 0 0 var(--tt-cyan), 3px 0 0 var(--tt-red);
-}
-
 [data-theme-id="tiktok"] .theme-social {
   justify-content: center;
 }

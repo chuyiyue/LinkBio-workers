@@ -144,6 +144,8 @@
   width: 100%;
   min-width: 0;
   padding: 1rem 1.05rem;
+  /* Same corner as .theme-card. Themes change --theme-card-radius; do not hardcode. */
+  border-radius: var(--theme-card-radius, var(--theme-radius, 1rem));
 }
 
 /* Wide screens: profile card and long intro sit side by side. Narrow stays stacked. */
