@@ -359,10 +359,17 @@ export async function importDataAction(formData: FormData) {
   await requireWrite(formData, "/admin/data");
   const t = await tSite();
   const raw = String(formData.get("json") || "");
+  let parsed: Record<string, unknown>;
   try {
-    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    parsed = JSON.parse(raw);
+  } catch {
+    return flashRedirect("/admin/data", flashErr(t("admin.data.invalidJson")));
+  }
+
+  let store;
+  try {
     const data = stripForbiddenSecrets(parsed);
-    const store = await getStore();
+    store = await getStore();
     await store.importAll({
       profile: data.profile as never,
       links: data.links as never,
@@ -371,12 +378,22 @@ export async function importDataAction(formData: FormData) {
       backup: data.backup as never,
       projects: data.projects as never,
     });
-    revalidatePublic();
-    await scheduleBackup(store);
-    await flashRedirect("/admin/data", flashOk(t("admin.data.imported")));
   } catch {
-    await flashRedirect("/admin/data", flashErr(t("admin.data.invalidJson")));
+    return flashRedirect("/admin/data", flashErr(t("admin.backup.restoreFail")));
   }
+
+  // The import is committed. Attempt both follow-up steps independently.
+  try {
+    revalidatePublic();
+  } catch {
+    console.warn("Cache revalidation failed after import");
+  }
+  try {
+    await scheduleBackup(store);
+  } catch {
+    console.warn("Backup scheduling failed after import");
+  }
+  return flashRedirect("/admin/data", flashOk(t("admin.data.imported")));
 }
 
 export async function saveBackupConfigAction(formData: FormData) {
