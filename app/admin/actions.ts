@@ -365,6 +365,9 @@ export async function importDataAction(formData: FormData) {
   } catch {
     return flashRedirect("/admin/data", flashErr(t("admin.data.invalidJson")));
   }
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return flashRedirect("/admin/data", flashErr(t("admin.data.invalidJson")));
+  }
 
   let store;
   try {

@@ -45,6 +45,13 @@ it("rejects malformed JSON before writing", async () => {
   expect(backup).not.toHaveBeenCalled();
 });
 
+it.each(["null", "[]", "42", '"text"', "true"])("rejects non-object JSON %s before writing", async (json) => {
+  await submit(json, "error:admin.data.invalidJson");
+  expect(write).not.toHaveBeenCalled();
+  expect(refresh).not.toHaveBeenCalled();
+  expect(backup).not.toHaveBeenCalled();
+});
+
 it("reports a storage failure and skips backup", async () => {
   write.mockRejectedValueOnce(new Error("storage"));
   await submit("{}", "error:admin.backup.restoreFail");
