@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { AdminPageHeader } from "@/components/admin/app-shell";
 import { isAdminSession } from "@/lib/auth";
 import { getAdminUi } from "@/lib/admin-ui";
+import { Eye, MousePointerClick, Clock } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -22,17 +23,17 @@ export default async function AdminOverviewPage() {
 
       <div className="admin-kpi-grid">
         <div className="admin-kpi">
-          <p className="text-sm text-admin-muted">{t("admin.stats.pageViews")}</p>
+          <p className="admin-kpi-head text-sm"><Eye className="size-4" />{t("admin.stats.pageViews")}</p>
           <p className="mt-1 text-3xl font-semibold tracking-tight text-admin-strong">
             {analytics.pageViews}
           </p>
         </div>
         <div className="admin-kpi">
-          <p className="text-sm text-admin-muted">{t("admin.stats.linkClicks")}</p>
+          <p className="admin-kpi-head text-sm"><MousePointerClick className="size-4" />{t("admin.stats.linkClicks")}</p>
           <p className="mt-1 text-3xl font-semibold tracking-tight text-admin-strong">{clicks}</p>
         </div>
         <div className="admin-kpi">
-          <p className="text-sm text-admin-muted">{t("admin.stats.lastUpdated")}</p>
+          <p className="admin-kpi-head text-sm"><Clock className="size-4" />{t("admin.stats.lastUpdated")}</p>
           <p className="mt-2 text-sm font-medium text-admin-text">
             {analytics.lastUpdated || t("admin.stats.empty")}
           </p>

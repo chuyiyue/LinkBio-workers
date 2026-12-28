@@ -20,16 +20,16 @@ export function AdminPanel({
     return (
       <div
         className={cn(
-          "flex w-full flex-col overflow-visible rounded-[var(--admin-radius)] bg-admin-elevated text-base ring-1 ring-admin-border",
+          "flex w-full flex-col overflow-visible rounded-[var(--admin-radius)] bg-admin-surface text-base ring-1 ring-admin-line",
           className,
         )}
       >
-        <div className="flex items-center gap-2 rounded-t-[var(--admin-radius)] bg-admin-elevated px-4 pt-4 pb-2 text-base font-medium text-admin-muted">
+        <div className="flex items-center gap-2 px-6 pt-5 pb-1 text-sm font-semibold text-admin-strong">
           {title}
         </div>
         <div
           className={cn(
-            "relative flex flex-col gap-2 overflow-visible rounded-[var(--admin-radius)] bg-admin-surface p-4 text-inherit ring-1 ring-admin-line",
+            "relative flex flex-col gap-2 overflow-visible px-6 pt-2 pb-6 text-inherit",
             bodyClassName,
           )}
         >

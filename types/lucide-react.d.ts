@@ -23,4 +23,8 @@ declare module "lucide-react" {
   export const X: Icon;
   export const LogOut: Icon;
   export const MoreHorizontal: Icon;
+  export const ChevronRight: Icon;
+  export const Eye: Icon;
+  export const MousePointerClick: Icon;
+  export const Clock: Icon;
 }
