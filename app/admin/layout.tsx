@@ -27,7 +27,12 @@ export default async function AdminRootLayout({ children }: { children: React.Re
     day: "Day",
     night: "Night",
     auto: "Auto",
+    groupContent: "Content",
+    groupSite: "Site",
+    navNew: "New",
+    navEdit: "Edit",
   };
+  let counts: { links?: number; projects?: number } | undefined;
 
   try {
     const ui = await getAdminUi();
@@ -50,7 +55,15 @@ export default async function AdminRootLayout({ children }: { children: React.Re
       day: ui.t("admin.nav.day"),
       night: ui.t("admin.nav.night"),
       auto: ui.t("admin.nav.auto"),
+      groupContent: ui.t("admin.nav.groupContent"),
+      groupSite: ui.t("admin.nav.groupSite"),
+      navNew: ui.t("admin.nav.new"),
+      navEdit: ui.t("admin.nav.edit"),
     };
+    try {
+      const [links, projects] = await Promise.all([ui.store.getLinks(), ui.store.getProjects()]);
+      counts = { links: links.length, projects: projects.items?.length ?? 0 };
+    } catch { /* counts are decorative */ }
   } catch {
     /* bindings unavailable during some tool paths */
   }
@@ -71,6 +84,7 @@ export default async function AdminRootLayout({ children }: { children: React.Re
         csrf={csrf}
         colorMode={colorMode}
         labels={labels}
+        counts={counts}
       >
         {children}
       </AdminAppShell>

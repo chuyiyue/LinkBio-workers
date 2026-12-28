@@ -18,6 +18,8 @@ import {
   Sun,
   User,
   X,
+  ChevronDown,
+  ChevronRight,
 } from "lucide-react";
 import { logoutAction } from "@/app/admin/actions";
 import { CSRF_FIELD } from "@/lib/security";
@@ -41,7 +43,13 @@ export type AdminShellLabels = {
   day: string;
   night: string;
   auto: string;
+  groupContent: string;
+  groupSite: string;
+  navNew: string;
+  navEdit: string;
 };
+
+export type AdminShellCounts = { links?: number; projects?: number };
 
 const YEAR = 31536000;
 
@@ -54,6 +62,13 @@ const NAV = [
   { href: "/admin/advanced", key: "advanced" as const, icon: SlidersHorizontal, match: (p: string) => p.startsWith("/admin/advanced") },
   { href: "/admin/data", key: "data" as const, icon: Database, match: (p: string) => p.startsWith("/admin/data") },
 ];
+
+const NAV_GROUPS = [
+  { key: "content", labelKey: "groupContent" as const, items: ["profile", "links", "projects"] },
+  { key: "site", labelKey: "groupSite" as const, items: ["theme", "advanced", "data"] },
+] as const;
+
+const GROUP_STORAGE_KEY = "linkbio-admin-nav-groups";
 
 function setCookie(name: string, value: string) {
   const secure = typeof location !== "undefined" && location.protocol === "https:";
@@ -99,16 +114,32 @@ export function AdminAppShell({
   csrf,
   colorMode,
   labels,
+  counts,
 }: {
   children: React.ReactNode;
   siteName: string;
   csrf: string;
   colorMode: ColorMode;
   labels: AdminShellLabels;
+  counts?: AdminShellCounts;
 }) {
   const pathname = usePathname() || "/admin";
   const isLogin = pathname.startsWith("/admin/login");
   const [open, setOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(GROUP_STORAGE_KEY);
+      if (raw) setCollapsed(JSON.parse(raw) as Record<string, boolean>);
+    } catch { /* ignore */ }
+  }, []);
+  function toggleGroup(key: string) {
+    setCollapsed((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      try { localStorage.setItem(GROUP_STORAGE_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  }
   const [mode, setMode] = useState<ColorMode>(colorMode);
   const logoutRef = useRef<HTMLFormElement>(null);
   const router = useRouter();
@@ -167,22 +198,51 @@ export function AdminAppShell({
         </div>
 
         <nav className="admin-sidebar-nav">
-          {NAV.map((item) => {
-            const Icon = item.icon;
-            const active = item.match(pathname);
+          {(() => {
+            const renderItem = (item: (typeof NAV)[number], sub: boolean) => {
+              const Icon = item.icon;
+              const active = item.match(pathname);
+              const count = item.key === "links" ? counts?.links : item.key === "projects" ? counts?.projects : undefined;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn("admin-sidebar-link", sub && "is-sub", active && "is-active")}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  <Icon className="size-4 shrink-0" />
+                  <span className="admin-sidebar-link-label">{labels[item.key]}</span>
+                  {typeof count === "number" ? <span className="admin-count-badge">{count}</span> : null}
+                </Link>
+              );
+            };
+            const overview = NAV[0];
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn("admin-sidebar-link", active && "is-active")}
-                aria-current={active ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                <Icon className="size-4 shrink-0" />
-                <span>{labels[item.key]}</span>
-              </Link>
+              <>
+                {renderItem(overview, false)}
+                {NAV_GROUPS.map((group) => {
+                  const items = NAV.filter((i) => (group.items as readonly string[]).includes(i.key));
+                  const hasActive = items.some((i) => i.match(pathname));
+                  const isCollapsed = !!collapsed[group.key] && !hasActive;
+                  return (
+                    <div key={group.key} className="admin-nav-group">
+                      <button
+                        type="button"
+                        className="admin-nav-group-head"
+                        aria-expanded={!isCollapsed}
+                        onClick={() => toggleGroup(group.key)}
+                      >
+                        <span>{labels[group.labelKey]}</span>
+                        <ChevronDown className={cn("size-3.5 shrink-0 transition-transform", isCollapsed && "-rotate-90")} />
+                      </button>
+                      {!isCollapsed ? <div className="admin-nav-group-items">{items.map((i) => renderItem(i, true))}</div> : null}
+                    </div>
+                  );
+                })}
+              </>
             );
-          })}
+          })()}
         </nav>
 
         <div className="admin-sidebar-foot">
@@ -247,7 +307,25 @@ export function AdminAppShell({
           <span className="truncate text-sm font-semibold text-admin-strong">{siteName}</span>
           <span className="w-9" />
         </header>
-        <div className="admin-main-inner">{children}</div>
+        <div className="admin-main-inner">
+          {(() => {
+            const parts = pathname.split("/").filter(Boolean);
+            if (parts.length < 3) return null;
+            const parent = NAV.find((i) => i.href === `/${parts[0]}/${parts[1]}`);
+            if (!parent) return null;
+            const ParentIcon = parent.icon;
+            const current = parts[2] === "new" ? labels.navNew : labels.navEdit;
+            return (
+              <nav className="admin-breadcrumb" aria-label="breadcrumb">
+                <ParentIcon className="size-3.5 shrink-0" />
+                <Link href={parent.href} className="admin-breadcrumb-parent">{labels[parent.key]}</Link>
+                <ChevronRight className="size-3.5 shrink-0" aria-hidden />
+                <span className="admin-breadcrumb-current" aria-current="page">{current}</span>
+              </nav>
+            );
+          })()}
+          {children}
+        </div>
       </div>
     </div>
   );
@@ -276,11 +354,15 @@ export function AdminPageHeader({
 export function AdminSection({
   title,
   description,
+  icon,
+  count,
   children,
   className,
 }: {
   title?: string;
   description?: string;
+  icon?: React.ReactNode;
+  count?: number;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -288,7 +370,9 @@ export function AdminSection({
     <section className={cn("admin-section", className)}>
       {title ? (
         <div className="admin-section-head">
+          {icon ? <span className="admin-section-icon" aria-hidden>{icon}</span> : null}
           <h2 className="text-sm font-semibold text-admin-strong">{title}</h2>
+          {typeof count === "number" ? <span className="admin-count-badge">{count}</span> : null}
           {description ? <p className="text-xs text-admin-muted">{description}</p> : null}
         </div>
       ) : null}
