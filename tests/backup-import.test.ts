@@ -339,6 +339,34 @@ describe("single project names", () => {
   });
 });
 
+describe("applyBackupJson parse failures", () => {
+  it("rejects malformed JSON before writing", async () => {
+    const store = createStore(new FakeKv().asNamespace());
+    await store.setProfile({ ...DEFAULT_PROFILE, name: "Keep" });
+    const result = await applyBackupJson(store, "{");
+    expect(result).toEqual({ ok: false, error: "err.invalid_json" });
+    expect((await store.getProfile()).name).toBe("Keep");
+  });
+
+  it("rejects a JSON array before writing", async () => {
+    const store = createStore(new FakeKv().asNamespace());
+    await store.setProfile({ ...DEFAULT_PROFILE, name: "Keep" });
+    const result = await applyBackupJson(store, "[]");
+    expect(result).toEqual({ ok: false, error: "err.invalid_json" });
+    expect((await store.getProfile()).name).toBe("Keep");
+  });
+
+  it("returns success with an empty error after a real write", async () => {
+    const store = createStore(new FakeKv().asNamespace());
+    const result = await applyBackupJson(
+      store,
+      JSON.stringify({ profile: { ...DEFAULT_PROFILE, name: "Ada" } }),
+    );
+    expect(result).toEqual({ ok: true, error: "" });
+    expect((await store.getProfile()).name).toBe("Ada");
+  });
+});
+
 describe("retired project categories", () => {
   it("imports an old categorized backup without dropping projects and exports no category fields", async () => {
     const kv = new FakeKv();

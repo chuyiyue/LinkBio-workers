@@ -89,7 +89,7 @@ export default async function DataPage({
               variant="destructive"
               confirmTitle={t("admin.data.import")}
               confirmMessage={t("admin.data.importConfirm")}
-              confirmLabel={t("admin.common.confirm")}
+              confirmLabel={t("admin.data.importCommit")}
               cancelLabel={t("admin.common.cancel")}
             >
               {t("admin.data.import")}
@@ -223,7 +223,7 @@ export default async function DataPage({
                 variant="destructive"
                 confirmTitle={t("admin.backup.restoreWebdav")}
                 confirmMessage={t("admin.backup.restoreWarn")}
-                confirmLabel={t("admin.common.confirm")}
+                confirmLabel={t("admin.backup.restoreWebdav")}
                 cancelLabel={t("admin.common.cancel")}
               >
                 {t("admin.backup.restoreWebdav")}
@@ -236,14 +236,13 @@ export default async function DataPage({
                 variant="destructive"
                 confirmTitle={t("admin.backup.restoreGist")}
                 confirmMessage={t("admin.backup.restoreWarn")}
-                confirmLabel={t("admin.common.confirm")}
+                confirmLabel={t("admin.backup.restoreGist")}
                 cancelLabel={t("admin.common.cancel")}
               >
                 {t("admin.backup.restoreGist")}
               </ConfirmSubmitButton>
             </form>
           </div>
-          <p className="text-xs text-admin-muted">{t("admin.backup.restoreWarn")}</p>
         </div>
       </AdminSection>
     </>

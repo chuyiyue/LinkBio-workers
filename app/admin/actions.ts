@@ -92,6 +92,25 @@ async function flashRedirect(path: string, message: string): Promise<never> {
   redirect(path);
 }
 
+/** `redirect()` throws. A catch that labels that throw as a failure overwrites a committed write. */
+function isRedirectError(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "digest" in error &&
+    String((error as { digest?: unknown }).digest).startsWith("NEXT_REDIRECT")
+  );
+}
+
+const IMPORT_SECTION_KEYS = [
+  ["profile", "admin.data.section.profile"],
+  ["links", "admin.data.section.links"],
+  ["settings", "admin.data.section.settings"],
+  ["analytics", "admin.data.section.analytics"],
+  ["projects", "admin.data.section.projects"],
+  ["backup", "admin.data.section.backup"],
+] as const;
+
 function revalidatePublic() {
   revalidatePath("/");
   revalidatePath("/projects");
@@ -105,7 +124,11 @@ export async function loginAction(formData: FormData) {
   const ip = clientIpFromHeaders(h);
 
   if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) {
-    await flashRedirect("/admin/login", flashErr(t("admin.login.error.noPassword")));
+    const missing = [
+      !env.ADMIN_PASSWORD ? t("admin.login.error.noPassword") : "",
+      !env.SESSION_SECRET ? t("admin.login.error.noSessionSecret") : "",
+    ].filter(Boolean);
+    await flashRedirect("/admin/login", flashErr(missing.join(t("admin.data.listSep"))));
   }
 
   const lock = await store.checkLoginRateLimit(ip);
@@ -359,20 +382,29 @@ export async function importDataAction(formData: FormData) {
   await requireWrite(formData, "/admin/data");
   const t = await tSite();
   const raw = String(formData.get("json") || "");
-  let parsed: Record<string, unknown>;
+  let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
-  } catch {
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
     return flashRedirect("/admin/data", flashErr(t("admin.data.invalidJson")));
   }
   if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
     return flashRedirect("/admin/data", flashErr(t("admin.data.invalidJson")));
   }
 
+  const data = stripForbiddenSecrets(parsed as Record<string, unknown>);
+  const sections = IMPORT_SECTION_KEYS.filter(([key]) => Boolean(data[key])).map(([, i18nKey]) =>
+    t(i18nKey),
+  );
   let store;
   try {
-    const data = stripForbiddenSecrets(parsed);
     store = await getStore();
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return flashRedirect("/admin/data", flashErr(t("admin.data.importUnavailable")));
+  }
+  try {
     await store.importAll({
       profile: data.profile as never,
       links: data.links as never,
@@ -381,22 +413,28 @@ export async function importDataAction(formData: FormData) {
       backup: data.backup as never,
       projects: data.projects as never,
     });
-  } catch {
-    return flashRedirect("/admin/data", flashErr(t("admin.backup.restoreFail")));
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
+    return flashRedirect("/admin/data", flashErr(t("admin.data.importFailed")));
   }
 
-  // The import is committed. Attempt both follow-up steps independently.
+  // The import is committed. Follow-up failures must not replace the success flash.
   try {
     revalidatePublic();
-  } catch {
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
     console.warn("Cache revalidation failed after import");
   }
   try {
     await scheduleBackup(store);
-  } catch {
+  } catch (error) {
+    if (isRedirectError(error)) throw error;
     console.warn("Backup scheduling failed after import");
   }
-  return flashRedirect("/admin/data", flashOk(t("admin.data.imported")));
+  const message = sections.length
+    ? t("admin.data.imported", { sections: sections.join(t("admin.data.listSep")) })
+    : t("admin.data.importedNone");
+  return flashRedirect("/admin/data", flashOk(message));
 }
 
 export async function saveBackupConfigAction(formData: FormData) {

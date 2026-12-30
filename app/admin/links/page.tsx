@@ -34,7 +34,7 @@ export default async function LinksPage({
     moveDown: t("admin.links.moveDown"),
     delete: t("admin.links.delete"),
     deleteConfirm: t("admin.links.deleteConfirm"),
-    confirm: t("admin.common.confirm"),
+    confirm: t("admin.links.delete"),
     cancel: t("admin.common.cancel"),
   };
 
@@ -91,7 +91,12 @@ export default async function LinksPage({
                   isFirst={i === 0}
                   isLast={i === sorted.length - 1}
                   csrf={csrf}
-                  labels={rowLabels}
+                  labels={{
+                    ...rowLabels,
+                    deleteConfirm: t("admin.links.deleteConfirm", {
+                      name: l.title || l.url,
+                    }),
+                  }}
                 />
               </div>
             );

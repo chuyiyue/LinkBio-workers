@@ -490,12 +490,17 @@ export async function applyBackupJson(
   store: BioStore,
   raw: string,
 ): Promise<{ ok: boolean; error: string }> {
+  let parsed: unknown;
   try {
-    const parsed = JSON.parse(raw) as Record<string, unknown>;
-    if (!parsed || typeof parsed !== "object") {
-      return { ok: false, error: errCode("invalid_json") };
-    }
-    const clean = stripForbiddenSecrets(parsed);
+    parsed = JSON.parse(raw);
+  } catch {
+    return { ok: false, error: errCode("invalid_json") };
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return { ok: false, error: errCode("invalid_json") };
+  }
+  try {
+    const clean = stripForbiddenSecrets(parsed as Record<string, unknown>);
     // Remote restore must not rewrite how we connect to the backup source.
     await store.importAll({
       profile: clean.profile as never,
@@ -505,11 +510,8 @@ export async function applyBackupJson(
       projects: clean.projects as never,
     });
     return { ok: true, error: "" };
-  } catch (e) {
-    return {
-      ok: false,
-      error: e instanceof Error ? errCode("network", e.message) : errCode("apply_failed"),
-    };
+  } catch {
+    return { ok: false, error: errCode("apply_failed") };
   }
 }
 

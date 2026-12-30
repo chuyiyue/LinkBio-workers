@@ -46,7 +46,7 @@ export default async function LoginPage({
             type="submit"
             variant="primary"
             className="w-full"
-            pendingLabel={t("admin.common.saving")}
+            pendingLabel={t("admin.login.pending")}
           >
             {t("admin.login.submit")}
           </SubmitButton>

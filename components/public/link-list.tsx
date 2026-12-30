@@ -8,9 +8,11 @@ import { ExternalLink } from "lucide-react";
 export function LinkList({
   links,
   emptyLabel,
+  navLabel,
 }: {
   links: LinkItem[];
   emptyLabel: string;
+  navLabel: string;
 }) {
   const enabled = links
     .filter((l) => l.enabled && l.url)
@@ -22,7 +24,7 @@ export function LinkList({
   }
 
   return (
-    <nav className="theme-links w-full min-w-0" aria-label="Links">
+    <nav className="theme-links w-full min-w-0" aria-label={navLabel}>
       {enabled.map((link) => {
         const src = resolveLinkIconSrc(link.icon);
         const isRemote = /^https?:\/\//i.test((link.icon || "").trim());

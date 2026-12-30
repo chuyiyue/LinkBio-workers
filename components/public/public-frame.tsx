@@ -133,6 +133,7 @@ export async function PublicFrame({ page }: { page: "home" | "projects" }) {
                   <LinkList
                     links={listLinks}
                     emptyLabel={socialLinks.length ? "" : t("public.emptyLinks")}
+                    navLabel={t("public.linksNav")}
                   />
                 </div>
                 {longHtml ? (

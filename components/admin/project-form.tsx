@@ -49,7 +49,11 @@ export function ProjectFields({
         {t("admin.projects.enabled")}
       </SwitchField>
       <div className="admin-form-actions">
-        <SubmitButton type="submit" variant="primary" pendingLabel={t("admin.common.saving")}>
+        <SubmitButton
+          type="submit"
+          variant="primary"
+          pendingLabel={item ? t("admin.common.saving") : t("admin.projects.adding")}
+        >
           {submitLabel}
         </SubmitButton>
         <LinkButton href="/admin/projects" variant="outline" size="md">

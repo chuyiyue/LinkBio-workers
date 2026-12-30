@@ -66,7 +66,11 @@ export function LinkFields({
         </>
       ) : null}
       <div className="admin-form-actions">
-        <SubmitButton type="submit" variant="primary" pendingLabel={t("admin.common.saving")}>
+        <SubmitButton
+          type="submit"
+          variant="primary"
+          pendingLabel={item ? t("admin.common.saving") : t("admin.links.adding")}
+        >
           {submitLabel}
         </SubmitButton>
         <LinkButton href="/admin/links" variant="outline" size="md">

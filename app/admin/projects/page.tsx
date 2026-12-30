@@ -37,7 +37,7 @@ export default async function ProjectsAdminPage({
     moveDown: t("admin.links.moveDown"),
     delete: t("admin.projects.delete"),
     deleteConfirm: t("admin.projects.deleteConfirm"),
-    confirm: t("admin.common.confirm"),
+    confirm: t("admin.projects.delete"),
     cancel: t("admin.common.cancel"),
   };
 
@@ -90,7 +90,12 @@ export default async function ProjectsAdminPage({
                 toggleAction={toggleProjectAction}
                 reorderAction={reorderProjectAction}
                 deleteAction={deleteProjectAction}
-                labels={projectLabels}
+                labels={{
+                  ...projectLabels,
+                  deleteConfirm: t("admin.projects.deleteConfirm", {
+                    name: item.name || t("admin.stats.empty"),
+                  }),
+                }}
               />
             </div>
           ))}

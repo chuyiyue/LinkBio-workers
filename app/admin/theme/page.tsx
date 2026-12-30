@@ -115,10 +115,7 @@ export default async function ThemePage({
           </div>
         </AdminSection>
 
-        <AdminSection
-          title={t("admin.theme.themeColorMode")}
-          description={t("admin.theme.customColorHint")}
-        >
+        <AdminSection title={t("admin.theme.themeColorMode")}>
           <div className="grid gap-4 sm:grid-cols-2">
             <AdminSelect
               id="themeColorMode"
@@ -138,6 +135,7 @@ export default async function ThemePage({
               defaultValue={settings.customColor}
               pattern="#[0-9a-fA-F]{3,8}"
               placeholder={t("admin.theme.accentPlaceholder")}
+              description={t("admin.theme.customColorHint")}
               required={false}
             />
             <Input
@@ -147,6 +145,7 @@ export default async function ThemePage({
               defaultValue={settings.accentColor}
               pattern="#[0-9a-fA-F]{3,8}"
               placeholder={t("admin.theme.accentPlaceholder")}
+              description={t("admin.theme.accentHint")}
               required={false}
             />
             <Input
@@ -156,6 +155,7 @@ export default async function ThemePage({
               label={t("admin.theme.background")}
               defaultValue={settings.background}
               placeholder={t("admin.theme.backgroundPlaceholder")}
+              description={t("admin.theme.backgroundHint")}
               required={false}
             />
           </div>
