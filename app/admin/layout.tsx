@@ -27,8 +27,6 @@ export default async function AdminRootLayout({ children }: { children: React.Re
     day: "Day",
     night: "Night",
     auto: "Auto",
-    groupContent: "Content",
-    groupSite: "Site",
     navNew: "New",
     navEdit: "Edit",
   };
@@ -55,8 +53,6 @@ export default async function AdminRootLayout({ children }: { children: React.Re
       day: ui.t("admin.nav.day"),
       night: ui.t("admin.nav.night"),
       auto: ui.t("admin.nav.auto"),
-      groupContent: ui.t("admin.nav.groupContent"),
-      groupSite: ui.t("admin.nav.groupSite"),
       navNew: ui.t("admin.nav.new"),
       navEdit: ui.t("admin.nav.edit"),
     };

@@ -18,7 +18,6 @@ import {
   Sun,
   User,
   X,
-  ChevronDown,
   ChevronRight,
 } from "lucide-react";
 import { logoutAction } from "@/app/admin/actions";
@@ -43,8 +42,6 @@ export type AdminShellLabels = {
   day: string;
   night: string;
   auto: string;
-  groupContent: string;
-  groupSite: string;
   navNew: string;
   navEdit: string;
 };
@@ -62,13 +59,6 @@ const NAV = [
   { href: "/admin/advanced", key: "advanced" as const, icon: SlidersHorizontal, match: (p: string) => p.startsWith("/admin/advanced") },
   { href: "/admin/data", key: "data" as const, icon: Database, match: (p: string) => p.startsWith("/admin/data") },
 ];
-
-const NAV_GROUPS = [
-  { key: "content", labelKey: "groupContent" as const, items: ["profile", "links", "projects"] },
-  { key: "site", labelKey: "groupSite" as const, items: ["theme", "advanced", "data"] },
-] as const;
-
-const GROUP_STORAGE_KEY = "linkbio-admin-nav-groups";
 
 function setCookie(name: string, value: string) {
   const secure = typeof location !== "undefined" && location.protocol === "https:";
@@ -126,20 +116,6 @@ export function AdminAppShell({
   const pathname = usePathname() || "/admin";
   const isLogin = pathname.startsWith("/admin/login");
   const [open, setOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(GROUP_STORAGE_KEY);
-      if (raw) setCollapsed(JSON.parse(raw) as Record<string, boolean>);
-    } catch { /* ignore */ }
-  }, []);
-  function toggleGroup(key: string) {
-    setCollapsed((prev) => {
-      const next = { ...prev, [key]: !prev[key] };
-      try { localStorage.setItem(GROUP_STORAGE_KEY, JSON.stringify(next)); } catch { /* ignore */ }
-      return next;
-    });
-  }
   const [mode, setMode] = useState<ColorMode>(colorMode);
   const logoutRef = useRef<HTMLFormElement>(null);
   const router = useRouter();
@@ -198,51 +174,24 @@ export function AdminAppShell({
         </div>
 
         <nav className="admin-sidebar-nav">
-          {(() => {
-            const renderItem = (item: (typeof NAV)[number], sub: boolean) => {
-              const Icon = item.icon;
-              const active = item.match(pathname);
-              const count = item.key === "links" ? counts?.links : item.key === "projects" ? counts?.projects : undefined;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn("admin-sidebar-link", sub && "is-sub", active && "is-active")}
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                >
-                  <Icon className="size-4 shrink-0" />
-                  <span className="admin-sidebar-link-label">{labels[item.key]}</span>
-                  {typeof count === "number" ? <span className="admin-count-badge">{count}</span> : null}
-                </Link>
-              );
-            };
-            const overview = NAV[0];
+          {NAV.map((item) => {
+            const Icon = item.icon;
+            const active = item.match(pathname);
+            const count = item.key === "links" ? counts?.links : item.key === "projects" ? counts?.projects : undefined;
             return (
-              <>
-                {renderItem(overview, false)}
-                {NAV_GROUPS.map((group) => {
-                  const items = NAV.filter((i) => (group.items as readonly string[]).includes(i.key));
-                  const hasActive = items.some((i) => i.match(pathname));
-                  const isCollapsed = !!collapsed[group.key] && !hasActive;
-                  return (
-                    <div key={group.key} className="admin-nav-group">
-                      <button
-                        type="button"
-                        className="admin-nav-group-head"
-                        aria-expanded={!isCollapsed}
-                        onClick={() => toggleGroup(group.key)}
-                      >
-                        <span>{labels[group.labelKey]}</span>
-                        <ChevronDown className={cn("size-3.5 shrink-0 transition-transform", isCollapsed && "-rotate-90")} />
-                      </button>
-                      {!isCollapsed ? <div className="admin-nav-group-items">{items.map((i) => renderItem(i, true))}</div> : null}
-                    </div>
-                  );
-                })}
-              </>
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn("admin-sidebar-link", active && "is-active")}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                <Icon className="size-4 shrink-0" />
+                <span className="admin-sidebar-link-label">{labels[item.key]}</span>
+                {typeof count === "number" ? <span className="admin-count-badge">{count}</span> : null}
+              </Link>
             );
-          })()}
+          })}
         </nav>
 
         <div className="admin-sidebar-foot">
