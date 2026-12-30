@@ -360,21 +360,19 @@ Themes live under `src/themes/<id>/` and are bundled at build time. Switched via
 | `data-theme` | `system` \| `light` \| `dark` (luminance) |
 | `data-theme-id` | Skin id (radius, brand color, texture) |
 
-Order: valid `settings.theme` → `env.DEFAULT_THEME` (default `minimal`) → fallback `aurora`.
+Order: a retired theme id becomes `minimal`; otherwise a valid `settings.theme` → `env.DEFAULT_THEME` (default `minimal`) → fallback `aurora`. New exports write only themes that still ship.
 
-### Theme gallery (9 themes)
+### Theme gallery (7 themes)
 
 | id | Soul | Primary | Radius | Signature |
 |----|------|---------|--------|-----------|
 | **aurora** | Northern lights | cool teal–indigo | 0.9–1rem | Multi-stop radial aurora glow, dreamy shadow |
 | **minimal** | Almost no design | monochrome gray | 4–6px | No shadows/borders, flat, tight spacing |
-| **anthropic** | Editorial paper | clay #D97757 | 6–8px | Thick ink/no shadow, serif type, ivory cards |
-| **liquid-glass** | Liquid glass | cyan-blue | 18–22px | High blur, translucent panels, fluid hover |
 | **md3** | Material 3 | purple #6750A4 | 12/16/24 | Roboto, tonal surfaces, filled first CTA |
 | **nodeseek** | Tech forum | teal #0B6E99 | 12px | Cool-gray grid, solid cards, teal accent bar |
 | **qtcool** | Neo-brutal | #007AFF + yellow | 1.15–1.5rem | Hard offset shadow no blur, thick stroke stickers |
 | **xandroid** | X Android timeline | #1D9BF0 | 14px / 0 | No shadow, solid white/black, hairline list rows |
-| **firecrawl** | AI SaaS personal page | orange #FF5A1F | 0.75–1rem | 40px grid + orange glow, glass feature cards, terminal footer |
+| **tiktok** | TikTok profile | cyan #25F4EE / red #FE2C55 | capsule | Black canvas, cyan/red split, capsule links, light mode stays readable |
 
 ### Build
 

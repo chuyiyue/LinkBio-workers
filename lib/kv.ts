@@ -1,5 +1,6 @@
 import { readGithubRepo, type GithubCacheEntry, type GithubRepoSpec } from "./github-repo";
 import { foldLegacyBody } from "./localized";
+import { mapRetiredThemeId } from "./retired-themes";
 import {
   DEFAULT_ANALYTICS,
   DEFAULT_BACKUP_CONFIG,
@@ -536,13 +537,14 @@ export function sanitizeSettings(
   const themeColorMode = resolveThemeColorMode(input);
   const localeRaw = str(input.locale, 16) as Locale;
   const locale: Locale = LOCALES.includes(localeRaw) ? localeRaw : DEFAULT_SETTINGS.locale;
-  // Visual pack id (src/themes/<id>); migrate legacy ids
-  // Keep empty so render can fall through to env.DEFAULT_THEME
+  // Visual pack id (src/themes/<id>); migrate legacy ids.
+  // Keep empty so render can fall through to env.DEFAULT_THEME.
+  // Unknown ids such as "old" stay unknown so resolveThemeId can fall through
+  // to DEFAULT_THEME, then the registry fallback (aurora).
+  // Retired packs (liquid-glass, firecrawl, anthropic) and ios27 become minimal.
   let themeId = str(input.theme, 40);
   if (themeId === "default" || themeId === "base") themeId = "aurora";
-  // "old" is not one of the built themes. Leave it unknown so resolveThemeId
-  // falls through to DEFAULT_THEME, then the registry fallback (aurora).
-  if (themeId === "ios27") themeId = "liquid-glass";
+  themeId = mapRetiredThemeId(themeId);
 
   return {
     theme: themeId,

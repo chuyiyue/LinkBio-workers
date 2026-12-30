@@ -5,7 +5,7 @@
  * Runtime has no repo filesystem: only build-time registry + bundled CSS.
  */
 export type ThemeManifest = {
-  /** Must match folder name (kebab-case): aurora | minimal | apple | liquid-glass | … */
+  /** Must match folder name (kebab-case): aurora | minimal | md3 | … */
   id: string;
   /** English display name (admin UI) */
   name: string;

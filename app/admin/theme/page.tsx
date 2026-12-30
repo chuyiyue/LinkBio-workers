@@ -20,13 +20,10 @@ const PREVIEW: Record<string, { a: string; b: string; c: string }> = {
   aurora: { a: "hsl(232 78% 58%)", b: "hsl(175 55% 55%)", c: "hsl(230 40% 96%)" },
   base: { a: "hsl(232 78% 58%)", b: "hsl(175 55% 55%)", c: "hsl(230 40% 96%)" },
   minimal: { a: "hsl(0 0% 18%)", b: "hsl(0 0% 60%)", c: "hsl(0 0% 96%)" },
-  anthropic: { a: "#D97757", b: "#E3DACC", c: "#FAF9F5" },
-  "liquid-glass": { a: "#0A84FF", b: "#E8F1FA", c: "#FFFFFF" },
   md3: { a: "#6750A4", b: "#F3EDF7", c: "#FEF7FF" },
   nodeseek: { a: "#0B6E99", b: "#E8F2F6", c: "#FFFFFF" },
   qtcool: { a: "#007AFF", b: "#F7F1E3", c: "#1a1a1a" },
   xandroid: { a: "#1D9BF0", b: "#0f1419", c: "#FFFFFF" },
-  firecrawl: { a: "#FF5A1F", b: "#050505", c: "#1a1a1a" },
   tiktok: { a: "#25F4EE", b: "#FE2C55", c: "#010101" },
 };
 

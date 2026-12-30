@@ -279,20 +279,14 @@ const en: Dict = {
     "Aurora poster — centered large avatar, cool glow, single column of soft pills",
   "theme.desc.minimal":
     "Ultra-minimal — near-square corners, no shadows/borders, monochrome ink, tight centered column",
-  "theme.desc.anthropic":
-    "Editorial paper — small avatar beside the name, left-aligned serif, note-like links",
   "theme.desc.nodeseek":
     "Forum thread — author row with a small avatar, left-aligned, link rows with a teal bar",
   "theme.desc.qtcool":
     "Sticker journal — paper ground, tilted white-edged stickers, long intro as a taped note",
-  "theme.desc.liquid-glass":
-    "Liquid glass — centered avatar, frosted panels, links as a wrapping row of capsules",
   "theme.desc.xandroid":
     "X profile — banner, avatar overlapping its lower left, name and @handle, timeline link rows",
   "theme.desc.md3":
     "Material profile — centered avatar, tonal surfaces, link buttons in two columns on a wide screen",
-  "theme.desc.firecrawl":
-    "AI product page — centered hero, grid canvas, link cards in two columns",
   "theme.desc.tiktok":
     "TikTok profile — centered avatar and @handle, cyan/red split, capsule links. Light mode stays readable",
 
@@ -646,13 +640,10 @@ const zhCN: Dict = {
   "theme.desc.aurora": "极光海报：大头像居中、冷色光晕、单列圆角链接",
   "theme.desc.base": "极光海报：大头像居中、冷色光晕、单列圆角链接",
   "theme.desc.minimal": "极致极简：近直角、无阴影无描边、单色墨、居中紧凑单列",
-  "theme.desc.anthropic": "编辑纸页：小头像挨着名字、左对齐衬线、便签式链接",
   "theme.desc.nodeseek": "论坛帖：作者行小头像、左对齐、链接行左侧青绿条",
   "theme.desc.qtcool": "手账贴纸：纸面、白边微转的贴纸、长介绍是胶带便利贴",
-  "theme.desc.liquid-glass": "液态玻璃：头像居中、磨砂面板、链接折成一行胶囊",
   "theme.desc.xandroid": "X 主页：顶部横幅、头像压在横幅左下、名字和 @、时间线链接",
   "theme.desc.md3": "Material 资料页：头像居中、色调表面、宽屏链接两列",
-  "theme.desc.firecrawl": "AI 产品页：居中主视觉、网格底、链接卡片两列",
   "theme.desc.tiktok": "TikTok 主页：头像和 @ 居中、青红错位、胶囊链接。日间也可读",
 
   "admin.advanced.subtitle": "前台的额外能力",

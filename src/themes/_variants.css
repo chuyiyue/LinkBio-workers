@@ -19,70 +19,6 @@
   height: 7.25rem;
 }
 
-/* Anthropic — editorial. Avatar sits beside the name, text is left aligned. */
-[data-theme-id="anthropic"] .theme-profile-card,
-[data-theme-id="anthropic"] .theme-profile,
-[data-theme-id="anthropic"] .theme-identity {
-  align-items: flex-start;
-  text-align: left;
-}
-
-[data-theme-id="anthropic"] .theme-profile {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 0.9rem;
-  row-gap: 0.65rem;
-}
-
-[data-theme-id="anthropic"] .theme-avatar-slot {
-  grid-row: 1;
-  grid-column: 1;
-}
-
-[data-theme-id="anthropic"] .theme-identity {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-}
-
-[data-theme-id="anthropic"] .theme-bio,
-[data-theme-id="anthropic"] .theme-meta {
-  grid-column: 1 / -1;
-  justify-content: flex-start;
-  max-width: none;
-}
-
-[data-theme-id="anthropic"] .theme-avatar,
-[data-theme-id="anthropic"] .theme-avatar-fallback {
-  width: 3.75rem;
-  height: 3.75rem;
-}
-
-[data-theme-id="anthropic"] .theme-social {
-  justify-content: flex-start;
-  width: 100%;
-}
-
-/* Liquid glass — centered, links wrap as capsules. */
-[data-theme-id="liquid-glass"] .theme-avatar,
-[data-theme-id="liquid-glass"] .theme-avatar-fallback {
-  width: 6.75rem;
-  height: 6.75rem;
-}
-
-[data-theme-id="liquid-glass"] .theme-links {
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-[data-theme-id="liquid-glass"] a.theme-link {
-  width: auto;
-  flex: 1 1 9.5rem;
-  border-radius: 9999px;
-  justify-content: center;
-}
-
 /* Material — centered, two link columns once there is room inside the card. */
 [data-theme-id="md3"] .theme-avatar,
 [data-theme-id="md3"] .theme-avatar-fallback {
@@ -280,29 +216,6 @@
   border-radius: var(--theme-card-radius, var(--theme-radius, 1rem));
   box-shadow: none;
   text-align: left;
-}
-
-/* Firecrawl — product page. Hero stays centered, links become two cards when wide. */
-[data-theme-id="firecrawl"] .theme-stack {
-  max-width: 40rem;
-}
-
-[data-theme-id="firecrawl"] .theme-profile h1 {
-  font-size: clamp(1.7rem, 4vw, 2.15rem);
-  font-weight: 700;
-}
-
-[data-theme-id="firecrawl"] .theme-avatar,
-[data-theme-id="firecrawl"] .theme-avatar-fallback {
-  width: 6.25rem;
-  height: 6.25rem;
-}
-
-@media (min-width: 640px) {
-  [data-theme-id="firecrawl"] .theme-links {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 /* Radius follows the card token. A later literal here would square one side only. */

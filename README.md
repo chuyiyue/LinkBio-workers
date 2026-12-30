@@ -363,7 +363,7 @@ KV：`backup:config`、`backup:state`。WebDAV 密码 / Gist Token 为你填写�
 | `data-theme` | `system` \| `light` \| `dark`（亮度） |
 | `data-theme-id` | 皮肤 id（圆角、品牌色、质感） |
 
-解析顺序：合法 `settings.theme` → `env.DEFAULT_THEME`（默认 `minimal`）→ 兜底 `aurora`。
+解析顺序：已下线的主题 id 回到 `minimal`；否则合法 `settings.theme` → `env.DEFAULT_THEME`（默认 `minimal`）→ 兜底 `aurora`。新导出只写仍在架的主题。
 
 ### 主题配色模式（Theme Color Mode）
 
@@ -377,19 +377,17 @@ KV：`backup:config`、`backup:state`。WebDAV 密码 / Gist Token 为你填写�
 
 设置项：`settings.themeColorMode` + `settings.customColor`。
 
-### 主题一览（共 9 个）
+### 主题一览（共 7 个）
 
 | id | 灵魂 | 主色 | 圆角 | 特色 |
 |----|------|------|------|------|
 | **aurora** | 北方夜空 / 极光 | 冷青–靛紫 | 0.9–1rem | 径向极光渐变，梦幻软阴影 |
 | **minimal** | 几乎没设计 | 单色深灰 | 4–6px | 无阴影无边框，纯平极简 |
-| **anthropic** | 编辑 / 插画纸 | 黏土 #D97757 | 6–8px | 厚描边无阴影，衬线字体，卡片块 |
-| **liquid-glass** | 液态玻璃 | 系统蓝偏青 | 18–22px | 半透明 + 高 blur，玻璃块，液面 hover |
 | **md3** | Material You | 紫 #6750A4 | 12/16/24/28 | Roboto，tonal surfaces，28px 圆角卡片，M3 动态色就绪 |
 | **nodeseek** | 技术论坛 | 青绿 #0B6E99 | 12px | 网格底 + 实心卡，左侧 accent bar |
 | **qtcool** | Neo-brutal | #007AFF + 黄橙 | 1.15–1.5rem | 硬偏移阴影无模糊，厚描边贴纸按钮 |
 | **xandroid** | X Android 时间线 | #1D9BF0 | 14px / 0 | 无阴影，纯白/纯黑，hairline 列表行 |
-| **firecrawl** | AI SaaS 个人主页 | 橙 #FF5A1F | 0.75–1rem | 40px 网格 + 橙色光晕，毛玻璃功能卡片，终端风格页脚 |
+| **tiktok** | TikTok 主页 | 青 #25F4EE / 红 #FE2C55 | 胶囊 | 黑底青红错位，日间也可读，胶囊链接 |
 
 ### 构建
 
