@@ -105,6 +105,7 @@ export function AdminAppShell({
   colorMode,
   labels,
   counts,
+  version,
 }: {
   children: React.ReactNode;
   siteName: string;
@@ -112,6 +113,7 @@ export function AdminAppShell({
   colorMode: ColorMode;
   labels: AdminShellLabels;
   counts?: AdminShellCounts;
+  version?: string;
 }) {
   const pathname = usePathname() || "/admin";
   const isLogin = pathname.startsWith("/admin/login");
@@ -235,6 +237,12 @@ export function AdminAppShell({
             <LogOut className="size-4 shrink-0" />
             <span className="truncate">{labels.logout}</span>
           </button>
+
+          <div className="admin-sidebar-link" data-sidebar-row="version" aria-label="version">
+            <span className="truncate" style={{ opacity: 0.55, fontSize: 12 }}>
+              {version || "dev"}
+            </span>
+          </div>
 
           <form ref={logoutRef} action={logoutAction} className="hidden">
             <input type="hidden" name={CSRF_FIELD} value={csrf} />

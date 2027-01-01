@@ -1,6 +1,7 @@
 import { AdminAppShell, type AdminShellLabels } from "@/components/admin/app-shell";
 import { getAdminUi } from "@/lib/admin-ui";
 import { getCsrfToken } from "@/lib/csrf";
+import { getEnv } from "@/lib/env";
 
 function modeFromPref(pref: string | null | undefined): "light" | "dark" | "system" {
   if (pref === "light" || pref === "dark") return pref;
@@ -31,8 +32,10 @@ export default async function AdminRootLayout({ children }: { children: React.Re
     navEdit: "Edit",
   };
   let counts: { links?: number; projects?: number } | undefined;
+  let version = "dev";
 
   try {
+    version = (await getEnv()).APP_VERSION || "dev";
     const ui = await getAdminUi();
     colorMode = ui.colorMode;
     siteName = ui.siteName;
@@ -81,6 +84,7 @@ export default async function AdminRootLayout({ children }: { children: React.Re
         colorMode={colorMode}
         labels={labels}
         counts={counts}
+        version={version}
       >
         {children}
       </AdminAppShell>
