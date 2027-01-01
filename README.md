@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/royecc/LinkBio-workers/stargazers"><img src="https://img.shields.io/github/stars/royecc/LinkBio-workers?style=for-the-badge&logo=github" alt="Stars" /></a>
-  <a href="https://github.com/royecc/LinkBio-workers/network/members"><img src="https://img.shields.io/github/forks/royecc/LinkBio-workers?style=for-the-badge&logo=github" alt="Forks" /></a>
-  <a href="https://github.com/royecc/LinkBio-workers/graphs/contributors"><img src="https://img.shields.io/github/contributors/royecc/LinkBio-workers?style=for-the-badge" alt="Contributors" /></a>
-  <a href="https://github.com/royecc/LinkBio-workers/issues"><img src="https://img.shields.io/github/issues/royecc/LinkBio-workers?style=for-the-badge" alt="Issues" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/github/license/royecc/LinkBio-workers?style=for-the-badge" alt="License" /></a>
+  <a href="https://github.com/chuyiyue/LinkBio-workers/stargazers"><img src="https://img.shields.io/github/stars/chuyiyue/LinkBio-workers?style=for-the-badge&logo=github" alt="Stars" /></a>
+  <a href="https://github.com/chuyiyue/LinkBio-workers/network/members"><img src="https://img.shields.io/github/forks/chuyiyue/LinkBio-workers?style=for-the-badge&logo=github" alt="Forks" /></a>
+  <a href="https://github.com/chuyiyue/LinkBio-workers/graphs/contributors"><img src="https://img.shields.io/github/contributors/chuyiyue/LinkBio-workers?style=for-the-badge" alt="Contributors" /></a>
+  <a href="https://github.com/chuyiyue/LinkBio-workers/issues"><img src="https://img.shields.io/github/issues/chuyiyue/LinkBio-workers?style=for-the-badge" alt="Issues" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/chuyiyue/LinkBio-workers?style=for-the-badge" alt="License" /></a>
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 <p align="center">
   <a href="./README.md"><strong>简体中文</strong></a> ·
   <a href="./README.en.md">English</a> ·
-  <a href="https://github.com/royecc/LinkBio-workers">GitHub</a>
+  <a href="https://github.com/chuyiyue/LinkBio-workers">GitHub</a>
 </p>
 
 ---
@@ -80,7 +80,7 @@
 **要求：** Node.js **22+** · 建议已安装 Wrangler
 
 ```bash
-git clone https://github.com/royecc/LinkBio-workers.git
+git clone https://github.com/chuyiyue/LinkBio-workers.git
 cd LinkBio-workers
 npm install --legacy-peer-deps
 cp .dev.vars.example .dev.vars
@@ -447,13 +447,13 @@ README.md / README.en.md
 感谢所有为本仓库做出贡献的开发者：
 
 <p align="left">
-  <a href="https://github.com/royecc/LinkBio-workers/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=royecc/LinkBio-workers" alt="Contributors" />
+  <a href="https://github.com/chuyiyue/LinkBio-workers/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=chuyiyue/LinkBio-workers" alt="Contributors" />
   </a>
 </p>
 
-- 贡献者列表：https://github.com/royecc/LinkBio-workers/graphs/contributors  
-- Star 趋势：https://github.com/royecc/LinkBio-workers/stargazers  
+- 贡献者列表：https://github.com/chuyiyue/LinkBio-workers/graphs/contributors  
+- Star 趋势：https://github.com/chuyiyue/LinkBio-workers/stargazers  
 
 欢迎 Issue / PR。提交前建议运行：
 
