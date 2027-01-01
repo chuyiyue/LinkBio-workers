@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/royecc/LinkBio-workers/stargazers"><img src="https://img.shields.io/github/stars/royecc/LinkBio-workers?style=for-the-badge&logo=github" alt="Stars" /></a>
-  <a href="https://github.com/royecc/LinkBio-workers/network/members"><img src="https://img.shields.io/github/forks/royecc/LinkBio-workers?style=for-the-badge&logo=github" alt="Forks" /></a>
-  <a href="https://github.com/royecc/LinkBio-workers/graphs/contributors"><img src="https://img.shields.io/github/contributors/royecc/LinkBio-workers?style=for-the-badge" alt="Contributors" /></a>
-  <a href="https://github.com/royecc/LinkBio-workers/issues"><img src="https://img.shields.io/github/issues/royecc/LinkBio-workers?style=for-the-badge" alt="Issues" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/github/license/royecc/LinkBio-workers?style=for-the-badge" alt="License" /></a>
+  <a href="https://github.com/chuyiyue/LinkBio-workers/stargazers"><img src="https://img.shields.io/github/stars/chuyiyue/LinkBio-workers?style=for-the-badge&logo=github" alt="Stars" /></a>
+  <a href="https://github.com/chuyiyue/LinkBio-workers/network/members"><img src="https://img.shields.io/github/forks/chuyiyue/LinkBio-workers?style=for-the-badge&logo=github" alt="Forks" /></a>
+  <a href="https://github.com/chuyiyue/LinkBio-workers/graphs/contributors"><img src="https://img.shields.io/github/contributors/chuyiyue/LinkBio-workers?style=for-the-badge" alt="Contributors" /></a>
+  <a href="https://github.com/chuyiyue/LinkBio-workers/issues"><img src="https://img.shields.io/github/issues/chuyiyue/LinkBio-workers?style=for-the-badge" alt="Issues" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/chuyiyue/LinkBio-workers?style=for-the-badge" alt="License" /></a>
 </p>
 
 <p align="center">
@@ -28,7 +28,7 @@
 <p align="center">
   <a href="./README.md">简体中文</a> ·
   <a href="./README.en.md"><strong>English</strong></a> ·
-  <a href="https://github.com/royecc/LinkBio-workers">GitHub</a>
+  <a href="https://github.com/chuyiyue/LinkBio-workers">GitHub</a>
 </p>
 
 ---
@@ -80,7 +80,7 @@
 **Requires:** Node.js **22+** · Wrangler recommended
 
 ```bash
-git clone https://github.com/royecc/LinkBio-workers.git
+git clone https://github.com/chuyiyue/LinkBio-workers.git
 cd LinkBio-workers
 npm install --legacy-peer-deps
 cp .dev.vars.example .dev.vars
@@ -431,13 +431,13 @@ In-app login limiting is still a read-modify-write on KV, not an atomic counter,
 Thanks to everyone who has contributed:
 
 <p align="left">
-  <a href="https://github.com/royecc/LinkBio-workers/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=royecc/LinkBio-workers" alt="Contributors" />
+  <a href="https://github.com/chuyiyue/LinkBio-workers/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=chuyiyue/LinkBio-workers" alt="Contributors" />
   </a>
 </p>
 
-- Contributors: https://github.com/royecc/LinkBio-workers/graphs/contributors  
-- Stargazers: https://github.com/royecc/LinkBio-workers/stargazers  
+- Contributors: https://github.com/chuyiyue/LinkBio-workers/graphs/contributors  
+- Stargazers: https://github.com/chuyiyue/LinkBio-workers/stargazers  
 
 PRs welcome. Before submitting:
 
