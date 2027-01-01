@@ -6,6 +6,10 @@ export type CloudflareEnv = {
   SITE_NAME: string;
   SITE_URL: string;
   DEFAULT_THEME: string;
+  /** Date-based release identity injected at deploy time; absent in dev. */
+  APP_VERSION?: string;
+  APP_COMMIT?: string;
+  APP_DEPLOYED_AT?: string;
   ADMIN_PASSWORD: string;
   SESSION_SECRET: string;
   /** Absent in unit tests and in checkouts without the Workers AI binding. */

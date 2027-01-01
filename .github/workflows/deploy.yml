@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      contents: read
+      contents: write
     env:
       NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
       NPM_CONFIG_REPLACE_REGISTRY_HOST: never
@@ -31,6 +31,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -101,8 +103,24 @@ jobs:
             echo "workers.dev subdomain is unset; SITE_URL stays the placeholder"
           fi
 
+      - name: Compute release version
+        id: release
+        run: node scripts/release-version.mjs
+
       - name: Build worker
         run: npm run build:worker
 
       - name: Deploy
-        run: npx wrangler deploy
+        run: >-
+          npx wrangler deploy
+          --tag "${APP_TAG}"
+          --var "APP_VERSION:${APP_VERSION}"
+          --var "APP_COMMIT:${APP_COMMIT}"
+          --var "APP_DEPLOYED_AT:${APP_DEPLOYED_AT}"
+
+      - name: Tag release
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag "${APP_TAG}"
+          git push origin "${APP_TAG}"
