@@ -23,7 +23,7 @@
 - npm run typecheck：过。npm run lint：0 error，2 个既有 warning（theme/page.tsx store 未用、lib/env.ts e 未用，非本次引入）。
 - npm run build:worker：OpenNext build complete。
 - 坐标口径（CSS 断言）：侧栏行高 42px、分组间距 20px、主区边距桌面 40/32 移动 24/16、卡内 24、卡间距 16-20、圆角 16、发丝边框。
-- 截图：本地无生产 KV/登录态，后台真实页截图未做；生产部署后以 oonn.me 前台渲染+后台登录页验证，登录后视觉待 Roye 刷新确认。
+- 截图：本地无生产 KV/登录态，后台真实页截图未做；生产部署后以 oonn.me 前台渲染+后台登录页验证，登录后视觉待用户刷新确认。
 
 ## 残留
 表单 label 左/component 右为既有形态未重构；标签页组件后台无对应面，未新增。
